@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T07:28:07.673Z",
+ "updatedAt": "2026-12-23T07:38:02.083Z",
  "sources": {
   "kopis": {
    "status": "ok"
@@ -50,27 +50,8 @@
    "press": "AP신문",
    "check": false,
    "firstSeen": "2026-12-23T07:28:07.673Z",
-   "notified": false
-  },
-  {
-   "id": "seongjincho:news:unnamed",
-   "artist": "seongjincho",
-   "source": "news",
-   "key": "",
-   "title": "조성진 베토벤 1번, 선우예권 3번… 이반 피셔 8년 만의 내한",
-   "venue": "예술의전당 콘서트홀",
-   "from": "2027-02-24",
-   "to": "2027-02-27",
-   "days": [
-    "2027-02-24",
-    "2027-02-27"
-   ],
-   "tickets": [],
-   "url": "https://www.nc.press/news/articleView.html?idxno=633575",
-   "press": "nc",
-   "check": false,
-   "firstSeen": "2026-12-23T07:28:07.673Z",
-   "notified": false
+   "notified": false,
+   "rule": 2
   }
  ]
 }
