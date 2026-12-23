@@ -1,11 +1,11 @@
 {
- "updatedAt": "2026-12-23T07:05:57.620Z",
+ "updatedAt": "2026-12-23T07:11:39.083Z",
  "sources": {
   "kopis": {
    "status": "ok"
   },
-  "naver": {
-   "status": "off"
+  "news": {
+   "status": "ok"
   },
   "push": {
    "status": "off"
@@ -35,5 +35,378 @@
    "notified": false
   }
  ],
- "news": []
+ "news": [
+  {
+   "id": "taeyeon:헬스조선:태연, 콘서트 때 쌀밥 먹는 이유… “밥심 내려”",
+   "artist": "taeyeon",
+   "title": "태연, 콘서트 때 쌀밥 먹는 이유… “밥심 내려”",
+   "press": "헬스조선",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1UWGRKbU4yeHBjdXRVUmRyVzNqOEtnU1RRR1l0NWhPN0MyQTRaUWt1dmpMZlB5dzQ0OVRucUJEQ1dfcW9CQ2xWVVpuUHNZc3VVZmptSGhLbmpQZEFoTXJRZlFlaFN2b2RZUy1mS2licEpXNFQwaEg1c2cxNGk4TUk?oc=5",
+   "publishedAt": "2026-12-22T06:00:00.000Z",
+   "ticket": false,
+   "check": true,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "illit:뉴스엔:유노윤호 투어스 아일릿 ‘2027 쇼! 음악중심 in JAPAN’ 1차 라인업 공개",
+   "artist": "illit",
+   "title": "유노윤호 투어스 아일릿 ‘2027 쇼! 음악중심 in JAPAN’ 1차 라인업 공개",
+   "press": "뉴스엔",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBNWEVfbklLMU1kVG9rb2tiSlcyUlRjQUhhN2RZNHNMM3BHMVlBdWpESjNMUTNJQ3BfRHI2bVhfOXNxSGU2d3RKTzBkU2RiWk9feUJWT0x4OVVKb0FPNjBDb1Z0Q1dHai1q?oc=5",
+   "publishedAt": "2026-12-21T04:28:18.000Z",
+   "ticket": false,
+   "check": false,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "sungkyu:한스경제:김성규, 솔로 15주년 콘서트 ‘LV5’ 추가 포스터 공개",
+   "artist": "sungkyu",
+   "title": "김성규, 솔로 15주년 콘서트 ‘LV5’ 추가 포스터 공개",
+   "press": "한스경제",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE91NWExT1FpWGUwWV9seUFaRXFUWXM0dE1RbVl2SWlEbUZibzdxUEZWenZUNjNqeThjYnQ0eGQ2WWdxNVZZVm9zZlN6ZDE3dV95eUgxdFV1UlNlaWU5T0VvS19VMEZDRTdRUXRR0gFvQVVfeXFMTjB5aW4xbGVmTVAydk5hcVpGNGdOU19XR0pTT2VaTVBKT0xPMFc2QVJFd0dyYk5fNUZNMlFNTk9CLXo3djQtbE1iaWxEcmZiQm5OVnlieUIxS2RDQzJtUlh0Sl9DSHlBZGxaYmtqa01B?oc=5",
+   "publishedAt": "2026-12-21T01:02:06.000Z",
+   "ticket": false,
+   "check": true,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "infinite:데일리포스트:인피니트 김성규 브랜드 콘서트, 아시아 8개 도시로 이어져",
+   "artist": "infinite",
+   "title": "인피니트 김성규 브랜드 콘서트, 아시아 8개 도시로 이어져",
+   "press": "데일리포스트",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5vbWlPa0pYYmZKR01MM3RWU2ZBc0ZMVEYxdjdqTXR6cU9Ta3d2VWZ1RGxHY0hVWTMxOWNhSkJjdEVFWmFhaENIb1JwTHFTYlZvNUlNVFA1c2NHQnVtVnZRNFo1SFJyaE5RbldPc2MzMNIBc0FVX3lxTE5HZ2Q3Wmw4NVNNTEFjR2NJMXEySEs2RllNQjlYWjIzZVhieHdCVWpfRmZUaHdoYWNvaHRMV2NDdzRWbl9pcG1TMVVzazhvSlVFb0czd0szUVFFaWFUdW5IbnRtY3lGeTJNOWtpWS01VzU1bjA?oc=5",
+   "publishedAt": "2026-12-21T00:50:42.000Z",
+   "ticket": false,
+   "check": false,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "sungkyu:데일리포스트:인피니트 김성규 브랜드 콘서트, 아시아 8개 도시로 이어져",
+   "artist": "sungkyu",
+   "title": "인피니트 김성규 브랜드 콘서트, 아시아 8개 도시로 이어져",
+   "press": "데일리포스트",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5vbWlPa0pYYmZKR01MM3RWU2ZBc0ZMVEYxdjdqTXR6cU9Ta3d2VWZ1RGxHY0hVWTMxOWNhSkJjdEVFWmFhaENIb1JwTHFTYlZvNUlNVFA1c2NHQnVtVnZRNFo1SFJyaE5RbldPc2MzMNIBc0FVX3lxTE5HZ2Q3Wmw4NVNNTEFjR2NJMXEySEs2RllNQjlYWjIzZVhieHdCVWpfRmZUaHdoYWNvaHRMV2NDdzRWbl9pcG1TMVVzazhvSlVFb0czd0szUVFFaWFUdW5IbnRtY3lGeTJNOWtpWS01VzU1bjA?oc=5",
+   "publishedAt": "2026-12-21T00:50:42.000Z",
+   "ticket": false,
+   "check": false,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "sungkyu:전자신문:록페스티벌→'PROJECT 27'…김성규, 멈추지 않는 '발도장'",
+   "artist": "sungkyu",
+   "title": "록페스티벌→'PROJECT 27'…김성규, 멈추지 않는 '발도장'",
+   "press": "전자신문",
+   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5rdkVqQXVBZWY0c1RXZE9qQWZuV0lZTWFaYjRXWTA3UTIxSE9oLXIyTV81SlVOTkpaR3hsWk5OTFd0Nkw0SFpPUXpHRkZBdw?oc=5",
+   "publishedAt": "2026-12-21T00:45:14.000Z",
+   "ticket": false,
+   "check": true,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "sungkyu:bnt뉴스:김성규, 솔로 15주년 기념 아시아 8개 도시 투어",
+   "artist": "sungkyu",
+   "title": "김성규, 솔로 15주년 기념 아시아 8개 도시 투어",
+   "press": "bnt뉴스",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5tSzVRcElMN3ZrSW0wY0pOcDRCbG9seDZxNFJ1aFJGbHNLWUg4ZERMMEtVQlN1cFdodTBDeUhDRFpRbVBCNWZ4QzhiNHNqUm5OaVNNMzkyc01kZFVkeGZfRjFPdTI?oc=5",
+   "publishedAt": "2026-12-20T23:30:13.000Z",
+   "ticket": false,
+   "check": true,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "sungkyu:톱스타뉴스:김성규, 솔로 15주년 투어 ‘LV5’ 포스터 추가 공개",
+   "artist": "sungkyu",
+   "title": "김성규, 솔로 15주년 투어 ‘LV5’ 포스터 추가 공개",
+   "press": "톱스타뉴스",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9aWmsyUW1PUVFPeHF5SmlqaUJ5UWZXUjctZjJudExJVjdac0g4aGhmT1FhSmhEbGtrUHJrOFJnZlJUOVNWZHRHOTRmZ2Z3bkp5LXBscHhiWVl1Xy0zb3gwS3VWUjNaeWVyNWZWektSWmpoQQ?oc=5",
+   "publishedAt": "2026-12-20T23:27:33.000Z",
+   "ticket": false,
+   "check": true,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "82major:OSEN:82메이저, 美 투어 성공적 마무리..\"좋은 에너지 받아 다음 컴백 준비\"",
+   "artist": "82major",
+   "title": "82메이저, 美 투어 성공적 마무리..\"좋은 에너지 받아 다음 컴백 준비\"",
+   "press": "OSEN",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE92OUNMaWtpOG9Sd1hKNzN0eWRHQlZ3dldYTGdSNFRHV2ZUcWNzd0RWLVd4SjlDWFhxbGVacEp5WFBlaEZPeVA2VG9XRGI4NHNoVlQxYQ?oc=5",
+   "publishedAt": "2026-12-20T08:56:00.000Z",
+   "ticket": false,
+   "check": false,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "82major:아주경제:82메이저, 징글볼 빌리지부터 런 클럽까지...두번째 美 투어 성료",
+   "artist": "82major",
+   "title": "82메이저, 징글볼 빌리지부터 런 클럽까지...두번째 美 투어 성료",
+   "press": "아주경제",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA0b0JNQ1h5X1I5ZW5QQmFvQjdnc095NTJiXzhTNEs3Sm84Vkdldk5ReloxNU51dnBaRHdXQzZYYzFTVEpSQTVNdnBwT0t5TkhsUkl5T0JURjZfUdIBWEFVX3lxTE1yeVlfd181YkZRY0FCblBrUlk1WjctLTNSX2xmdjV6T1BJakw2dVB0aFQ0SHhBY0YtekFOT0FxcXZfZUtsRTMyRkFRLUVMVGpUeXpxS2lxaXU?oc=5",
+   "publishedAt": "2026-12-20T08:21:02.000Z",
+   "ticket": false,
+   "check": false,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "82major:네이트 판:82메이저, 美 투어 마침표…징글볼부터 틴 보그까지 존재감",
+   "artist": "82major",
+   "title": "82메이저, 美 투어 마침표…징글볼부터 틴 보그까지 존재감",
+   "press": "네이트 판",
+   "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5PdC1SZDREQ3hXQl8xQ1laaURPWklydW5HeVJlQXVBVGpJSjNBTWc5ZmJGVm8zUXZRUWZqVU4xbVZIbEgxdUI3N1hZZkY?oc=5",
+   "publishedAt": "2026-12-20T07:57:12.000Z",
+   "ticket": false,
+   "check": false,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "82major:스포츠동아:82메이저, 美 투어 마침표…징글볼부터 틴 보그까지 존재감",
+   "artist": "82major",
+   "title": "82메이저, 美 투어 마침표…징글볼부터 틴 보그까지 존재감",
+   "press": "스포츠동아",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5tZmpkQmUzb09Zemc4U29EX2NyWHloQ0g1STZ6dlFEYkZDRUJZb0U2QU5wUkdKdjZ3U2JYVUxpNmMtajlKbUljNjI3dEtqN0d0OS1LdXpKYklNWWp3SGs5SkRlRkozMDJUSjItc3JR?oc=5",
+   "publishedAt": "2026-12-20T07:41:20.000Z",
+   "ticket": false,
+   "check": false,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "82major:스포츠경향:“커진 함성 속 무대 영광” 82메이저, 매진 속 두 번째 美 투어 마친 소감",
+   "artist": "82major",
+   "title": "“커진 함성 속 무대 영광” 82메이저, 매진 속 두 번째 美 투어 마친 소감",
+   "press": "스포츠경향",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBSUGpCdV9lUlpSRDZGZmRnRXpwelU3blNpMHN6bUVLa3FIaE05a2UtVG9aZm9VYzFqUmVqYXZQa0Q3bGluOF9fWllXU1B0eUNfVUlUaHJkcmdLdi00Q3fSAWNBVV95cUxNbmF2RXRwcVk3SHJRWGVEQTZMVFByOHBlekVUN2JMTWVSWEdaRGN2bkd4bTVJTmJSQmtKU21iRi1DOXBidXliZWx2cXlHNTRwUlNsbkgwVFhJb1RQeEx1UVdFbkE?oc=5",
+   "publishedAt": "2026-12-20T07:25:00.000Z",
+   "ticket": false,
+   "check": false,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "82major:MHN스포츠:‘공연형 아이돌’ 82메이저, 美 전역 누비며 투어 대장정 마침표…글로벌 저력 입증",
+   "artist": "82major",
+   "title": "‘공연형 아이돌’ 82메이저, 美 전역 누비며 투어 대장정 마침표…글로벌 저력 입증",
+   "press": "MHN스포츠",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBoZ2YyZ0FNTWRUWmRjM2JQREdlOFN3SDRKZEFuSmt3S1lqamUxd2k3QjE0NmRQd2l2V0xCWGREd2czMV94U3N2RWVqN0lRTkdfTFBhVzVsMHJRTEdnNndUdUEyVQ?oc=5",
+   "publishedAt": "2026-12-20T06:46:58.000Z",
+   "ticket": false,
+   "check": false,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "82major:bnt뉴스:82메이저, 美 전역 투어 성료",
+   "artist": "82major",
+   "title": "82메이저, 美 전역 투어 성료",
+   "press": "bnt뉴스",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE8ycDMxZzRncW5mRGlWNWh1enRkXzFwNjZ0TjZsOHVYVWRPdzF6dy1GQ1dYYXBOVFVhV3kyRmJqZm5mZ24yai11QjVLNkZOVGNBVWNfUDY1T0dRUE1QUFlrSE1PdFA?oc=5",
+   "publishedAt": "2026-12-20T06:28:55.000Z",
+   "ticket": false,
+   "check": false,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "82major:스포츠경향:82메이저 “다시 만날 날 기대” 美 투어 성료",
+   "artist": "82major",
+   "title": "82메이저 “다시 만날 날 기대” 美 투어 성료",
+   "press": "스포츠경향",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBvOEF1REM3TnZjbk44QzZwQlJkNy1hT1BjZ1lJS2FxNmNoRjhBRHF4cEx5TkV6LTVVZlMzS012enNCNUxfVkxzTHlyQUFTd2F3NnFIWUxrZm9fWVBnWGfSAWNBVV95cUxOTGNLSi1SYUtPbnFNZHhnckxTNHliZGNNc09CX3YxZFhScFpNdFk1ODcySmVWSDdjbmFIYS1YNy1lMzRLaVpWd1I2UDJlZmFzYU1xMkNwXzY0eTJtWjhqZWxva28?oc=5",
+   "publishedAt": "2026-12-20T05:56:00.000Z",
+   "ticket": false,
+   "check": false,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "82major:전자신문:82메이저로 물든 美 공연장…'82클럽' 투어 성료",
+   "artist": "82major",
+   "title": "82메이저로 물든 美 공연장…'82클럽' 투어 성료",
+   "press": "전자신문",
+   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5pUFdCc2hNTEpFRFdSTHJHVVBzTnJCZ2M3QmVVR1JySVpyYmNtYkNKZHQtamFVUW1KZ3VJU3NOSUdKRGF2VWtERFo0RnNnUQ?oc=5",
+   "publishedAt": "2026-12-20T05:51:16.000Z",
+   "ticket": false,
+   "check": false,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "taeyeon:Weverse:[공지] TAEYEON CONCERT - F.L.Y. in Macau T",
+   "artist": "taeyeon",
+   "title": "[공지] TAEYEON CONCERT - F.L.Y. in Macau T",
+   "press": "Weverse",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFA3ZldkbU83WDBWUDJ2Qlc2Y0IyWks5U2RDN2E0NlpHUl9DVkd0Y3hNeVN5WlFmVHpCby1WbmdSaEFZVjlQVjJfbmZ3aGkyLTFJOFA5MzhWX1E?oc=5",
+   "publishedAt": "2026-12-20T03:27:56.000Z",
+   "ticket": false,
+   "check": false,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "seongjincho:Dosya Haber:조성진, 내년 잘츠부르크 페스티벌서 하델리히와 리사이틀",
+   "artist": "seongjincho",
+   "title": "조성진, 내년 잘츠부르크 페스티벌서 하델리히와 리사이틀",
+   "press": "Dosya Haber",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1Ieno3c0UwSWpTRzlIUVVhQlFKZk14NTI0dE8zSk9iX3dZVzRud1hKUFhrTGhGTDJRcmQ2MG5XZ3FXd01PTXE3Ynd5YTBTNVQ3a0E2dXNNcHRNMVB2LVFFNEptUjg?oc=5",
+   "publishedAt": "2026-12-19T18:56:00.000Z",
+   "ticket": false,
+   "check": false,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "seongjincho:뉴스컬처:조성진 베토벤 1번, 선우예권 3번… 이반 피셔 8년 만의 내한",
+   "artist": "seongjincho",
+   "title": "조성진 베토벤 1번, 선우예권 3번… 이반 피셔 8년 만의 내한",
+   "press": "뉴스컬처",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBQcEJlZURtdHF0Wk1Nb2FZOVJObXpXUDVCcV9tV3dpZi1OQkVVMmVqUkFtRVVaXzBGMXJsZWVfNkZDZ3BEcExGZ2JteEVvS1JxRHA2RmFIWjlYdmx6UFJtTnprU1lBUQ?oc=5",
+   "publishedAt": "2026-12-18T01:05:00.000Z",
+   "ticket": false,
+   "check": true,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "taeyeon:Weverse:[공지] TAEYEON CONCERT - F.L.Y. in Taipei “S♡NE” 멤버십 (GL) 팬클럽 선예매 안내",
+   "artist": "taeyeon",
+   "title": "[공지] TAEYEON CONCERT - F.L.Y. in Taipei “S♡NE” 멤버십 (GL) 팬클럽 선예매 안내",
+   "press": "Weverse",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9qQkpneW9qeXNsUWZfZl8wN0MzTFk4NE9EeVR4Y3VESHUzYm1JbWN1cXBqR3hRUmZfZ2dJQnFQbGp3OHR5amxJWExIZHFNSUpueEFQd01wM25IQmlJZXUwRjlpdw?oc=5",
+   "publishedAt": "2026-12-15T07:30:22.000Z",
+   "ticket": true,
+   "check": false,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "taeyeon:Weverse:[공지] TAEYEON CONCERT - F.L.Y. in Taipei TAEYEON 공식 팬클럽 멤버십(GL) 선예매 안내",
+   "artist": "taeyeon",
+   "title": "[공지] TAEYEON CONCERT - F.L.Y. in Taipei TAEYEON 공식 팬클럽 멤버십(GL) 선예매 안내",
+   "press": "Weverse",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1MYWJtWGxYU0NCZ2htTzdtdjlRTEZDX1ExOGUtb1hvNUNVX0Job1hUdHNnZGhuY00xR3R6N0lReFN4WUdtRWRDdXVWcjFVc2hiWVQ3cVBRZGk?oc=5",
+   "publishedAt": "2026-12-15T07:22:02.000Z",
+   "ticket": true,
+   "check": false,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "infinite:MHN스포츠:인피니트 김성규, 서울부터 마카오까지… 솔로 데뷔 15주년 아시아 투어 개최",
+   "artist": "infinite",
+   "title": "인피니트 김성규, 서울부터 마카오까지… 솔로 데뷔 15주년 아시아 투어 개최",
+   "press": "MHN스포츠",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE95UEgzWlZ3eTRQazh3Nll1NmlueVJ4aEhZSlZ0VGNYNkh2RHNUXzR3SGktTWJrc1NrY1ZBYWNDQWJYRjNPY1dUSXpYdjdCYld0TXJHZ2ZsRTcwV1Z1bjllRUpFWQ?oc=5",
+   "publishedAt": "2026-12-14T11:11:50.000Z",
+   "ticket": false,
+   "check": false,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "sungkyu:MHN스포츠:인피니트 김성규, 서울부터 마카오까지… 솔로 데뷔 15주년 아시아 투어 개최",
+   "artist": "sungkyu",
+   "title": "인피니트 김성규, 서울부터 마카오까지… 솔로 데뷔 15주년 아시아 투어 개최",
+   "press": "MHN스포츠",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE95UEgzWlZ3eTRQazh3Nll1NmlueVJ4aEhZSlZ0VGNYNkh2RHNUXzR3SGktTWJrc1NrY1ZBYWNDQWJYRjNPY1dUSXpYdjdCYld0TXJHZ2ZsRTcwV1Z1bjllRUpFWQ?oc=5",
+   "publishedAt": "2026-12-14T11:11:50.000Z",
+   "ticket": false,
+   "check": false,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "sungkyu:전자신문:솔로 15년, 다시 무대로…김성규, 亞 8개 도시 투어 'LV5'",
+   "artist": "sungkyu",
+   "title": "솔로 15년, 다시 무대로…김성규, 亞 8개 도시 투어 'LV5'",
+   "press": "전자신문",
+   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBrejR6RVNVV3ljTkE3dHNQTThMX1Z5VERLel9FZnRqMFRXV3BoaGthMnhVWGZYeXdDWEc4R29sMzlRZTNXUlhXN0k2cmMyQQ?oc=5",
+   "publishedAt": "2026-12-14T08:00:00.000Z",
+   "ticket": false,
+   "check": true,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "sungkyu:뉴스엔:김성규, 솔로 데뷔 15주년 맞아 아시아 8개 도시 투어",
+   "artist": "sungkyu",
+   "title": "김성규, 솔로 데뷔 15주년 맞아 아시아 8개 도시 투어",
+   "press": "뉴스엔",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5GNlduOUZHZ0Y4Y21vbWx1RFFvN1pvT0lKS0FmaHpmeTVBYk1BRVc2MmZ1VjRrTWFEd2J2OGhGYWlqcnpIUjdwaUthNHRmNDRUSFlfcThGMXdvaFk1d01NZTBGU1k4ZnZh?oc=5",
+   "publishedAt": "2026-12-14T06:55:15.000Z",
+   "ticket": false,
+   "check": true,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "taeyeon:뉴스플릭스:태연, 단독 콘서트 ‘F.L.Y.’ 서울 공연 추가 좌석 오픈…14일부터 선예매",
+   "artist": "taeyeon",
+   "title": "태연, 단독 콘서트 ‘F.L.Y.’ 서울 공연 추가 좌석 오픈…14일부터 선예매",
+   "press": "뉴스플릭스",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBSN0JseGdWcGZnanhMbWNfR0Z0RTV6aFQ3em5kU0hoajNUUmdVQkloRFZNeEhaVTVITUFwck5McHRQb2ZCMGJTODVLelpCcmZhd05xRk9sQXV1MkY0SnoxSWo5TXlyZXR3SmZVVQ?oc=5",
+   "publishedAt": "2026-12-14T06:34:56.000Z",
+   "ticket": true,
+   "check": true,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "p1harmony:이투데이:피원하모니 인탁 ‘힙 송’에 정해인 깜짝 출연⋯FNC 패밀리 콘서트 마무리",
+   "artist": "p1harmony",
+   "title": "피원하모니 인탁 ‘힙 송’에 정해인 깜짝 출연⋯FNC 패밀리 콘서트 마무리",
+   "press": "이투데이",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBmV0FtWlY0ZWl1SzllUXZqOFREM2dYQW5KekxEQWtJTXpDR2VRYnlNMzhWRkU3Q1ZZbVUxNkoyRmZraVJ5NjN4V0xqR2hWbTJBczhhSQ?oc=5",
+   "publishedAt": "2026-12-14T00:09:00.000Z",
+   "ticket": false,
+   "check": false,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "taeyeon:Weverse:[공지] TAEYEON CONCERT - F.L.Y. in Seoul 추",
+   "artist": "taeyeon",
+   "title": "[공지] TAEYEON CONCERT - F.L.Y. in Seoul 추",
+   "press": "Weverse",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBROUtUVWhpRkdnQ1dTcVg4ajNLTHRtMDlZbWpfYzVJd3lfNG9TbzlSR1llVTNSajJhVDJtVi15dU03Z1NsekJKYmJDV0h4N2hoWldwRHhaclQ?oc=5",
+   "publishedAt": "2026-12-12T21:10:18.000Z",
+   "ticket": false,
+   "check": false,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "82major:앳스타일:82메이저, 美 투어 중 전해진 겹경사…앰버서더 발탁 소식",
+   "artist": "82major",
+   "title": "82메이저, 美 투어 중 전해진 겹경사…앰버서더 발탁 소식",
+   "press": "앳스타일",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1DVURDUE1XazZzdmdTdjRzMFpGZTI0UlNlRzlBdXB3NFNHcWVrSDlOd3NlbHlxNUV3VWg1Mm1oTGJjLWF2YVVmTFBVZk5Nemp3aUR4Y2NDOHVYRENTdVhWWXNSdWptYnItVGfSAW5BVV95cUxQc19CV3hocDZuYnFkTG95eDFQWEY4SEQ4WllCWEI3Si1fUUZHcUFJTzczaktXOVRpYmJPelF2MC03SEtXcHExaWpEX1JFOVZHOEFILTBzX21IVGxMR2pUc08yZmFwZ0FmWFdtNy1QZw?oc=5",
+   "publishedAt": "2026-12-11T08:00:00.000Z",
+   "ticket": false,
+   "check": false,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "infinite:뉴스투온:레벨 인피니트 니케, 세 번째 오케스트라 콘서트 2027년 3월 개최",
+   "artist": "infinite",
+   "title": "레벨 인피니트 니케, 세 번째 오케스트라 콘서트 2027년 3월 개최",
+   "press": "뉴스투온",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5BSVdyZktaUjBQRHQxeVduV3VXcjM0U056UjFDNFhrOExFNkVkNktKVGNJU1lBaTh1QURyUV90T3RhbC03VTFZamZKUVZ5UFZCQW5xX2pNSmFsUVdrOFdNQ1FZNWFPb21xWjZr?oc=5",
+   "publishedAt": "2026-12-10T13:57:00.000Z",
+   "ticket": false,
+   "check": true,
+   "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  }
+ ]
 }
