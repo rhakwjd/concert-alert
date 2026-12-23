@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>공연 알리미</title>
+<meta name="theme-color" content="#0b6b57">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>공연 알리미</h1><p id="status">불러오는 중…</p></header>
+<main>
+  <p id="demo" hidden>예시 화면입니다. 아래 공연과 기사는 실제가 아닙니다.</p>
+  <div id="chips" role="group" aria-label="가수 선택"></div>
+  <details id="push"><summary>휴대폰 알림 설정</summary>
+    <p id="pushmsg" role="status"></p>
+    <p class="row"><button type="button" id="on">이 기기에서 알림 켜기</button><button type="button" id="try" hidden>알림 모양 보기</button></p>
+    <div id="codebox" hidden>
+      <label for="code">기기 코드 (비밀번호처럼 다뤄 주세요)</label>
+      <textarea id="code" readonly rows="3"></textarea>
+      <button type="button" id="copy">코드 복사</button>
+      <p class="sub">GitHub 저장소의 Settings → Secrets and variables → Actions에 PUSH_DEVICES라는 이름으로 붙여넣으면 연결됩니다.</p>
+    </div>
+  </details>
+  <div class="cols">
+    <section aria-labelledby="h1"><h2 id="h1">다가오는 공연</h2><div id="concerts"></div></section>
+    <div>
+      <section aria-labelledby="h2"><h2 id="h2">달력</h2><div id="cal"></div></section>
+      <section aria-labelledby="h3"><h2 id="h3">최근 기사</h2><div id="news"></div></section>
+    </div>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+<script type="module" src="push.js"></script>
+</body>
+</html>
