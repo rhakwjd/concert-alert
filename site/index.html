@@ -16,7 +16,24 @@
 <main>
   <p id="demo" hidden>예시 화면입니다. 아래 공연과 기사는 실제가 아닙니다.</p>
   <div id="chips" role="group" aria-label="가수 선택"></div>
-  <details id="push"><summary>휴대폰 알림 설정</summary>
+  <details class="box" id="manage"><summary>가수 추가·삭제</summary>
+    <form id="addform">
+      <label for="aname">가수 이름</label>
+      <input id="aname" required maxlength="40" autocomplete="off" placeholder="아이유">
+      <label for="aalias">영문 이름이나 다른 표기 (쉼표로 구분)</label>
+      <input id="aalias" maxlength="200" autocomplete="off" placeholder="IU, 이지은">
+      <label for="aconfirm">동명이인이 있다면, 본인임을 알 수 있는 단어 (선택)</label>
+      <input id="aconfirm" maxlength="200" autocomplete="off" placeholder="그룹명, 소속사">
+      <button>추가하기</button>
+    </form>
+    <form id="delform">
+      <label for="dname">목록에서 뺄 가수</label>
+      <p class="row"><select id="dname"></select><button>삭제하기</button></p>
+    </form>
+    <p id="managemsg" role="status"></p>
+    <a id="manageopen" target="_blank" rel="noopener noreferrer" hidden>GitHub 화면이 안 열렸다면 여기를 누르세요</a>
+  </details>
+  <details class="box" id="push"><summary>휴대폰 알림 설정</summary>
     <p id="pushmsg" role="status"></p>
     <p class="row"><button type="button" id="on">이 기기에서 알림 켜기</button><button type="button" id="try" hidden>알림 모양 보기</button></p>
     <div id="codebox" hidden>
@@ -35,6 +52,7 @@
   </div>
 </main>
 <script type="module" src="app.js"></script>
+<script type="module" src="manage.js"></script>
 <script type="module" src="push.js"></script>
 </body>
 </html>

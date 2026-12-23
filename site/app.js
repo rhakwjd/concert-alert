@@ -33,7 +33,7 @@ function concerts() {
 function news() {
   const xs = mine(feed.news).slice(0, 20);
   $('news').replaceChildren(...(xs.length ? xs.map((n) => el('div', 'n', link(n.title, n.url),
-    el('p', 'sub', `${names[n.artist]} · ${md(kst(n.publishedAt))}`, n.ticket ? el('span', 'tag', '티켓') : '', ...tags(n).filter(Boolean))))
+    el('p', 'sub', [names[n.artist], n.press, md(kst(n.publishedAt))].filter(Boolean).join(' · '), n.ticket ? el('span', 'tag', '티켓') : '', ...tags(n).filter(Boolean))))
     : [el('p', 'empty', '최근 공연 기사가 없어요.')]));
 }
 function cal() {
@@ -57,7 +57,7 @@ try {
   [artists, feed] = await Promise.all([load('artists.json'), load(demo ? 'demo.json' : 'feed.json')]);
   names = Object.fromEntries(artists.map((a) => [a.id, a.name]));
   $('demo').hidden = !demo;
-  const label = { kopis: 'KOPIS', naver: '네이버 뉴스', push: '푸시 알림' };
+  const label = { kopis: 'KOPIS', news: 'Google 뉴스', push: '푸시 알림' };
   const bad = Object.entries(feed.sources).filter(([, s]) => s.status !== 'ok').map(([k, s]) => `${label[k]} ${s.status === 'off' ? '미설정' : '오류'}`);
   $('status').textContent = (feed.updatedAt ? `마지막 확인 ${kst(feed.updatedAt).slice(0, 16).replace('T', ' ')}` : '아직 한 번도 확인하지 않았어요') + (bad.length ? ` · ${bad.join(', ')}` : '');
   render();

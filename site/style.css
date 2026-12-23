@@ -20,7 +20,9 @@ a{color:var(--key)}.links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8p
 .g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
 .g>*{padding:7px 0;border-radius:6px}.g .on{background:var(--key);color:var(--on);font-weight:700}.g .today{box-shadow:inset 0 0 0 2px var(--key)}
 #callist{margin-top:10px;font-size:14px}.empty{color:var(--sub);padding:14px 0}
-#push{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 16px}#push[open]{padding-bottom:16px}
+.box{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 16px}.box[open]{padding-bottom:16px}
 summary{cursor:pointer;padding:11px 0;font-weight:700}.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 textarea{display:block;width:100%;margin:6px 0 8px;font:12px/1.4 ui-monospace,monospace;word-break:break-all;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px}
 [hidden]{display:none!important}
+form label{display:block;font-size:14px;margin-top:12px}input,select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%;margin-top:4px}
+#addform button{margin-top:12px}#delform{border-top:1px solid var(--line);margin-top:18px}#delform select{flex:1;width:auto;margin:0}

@@ -1,4 +1,4 @@
-// KOPIS + 네이버 뉴스에서 공연 소식을 모아 site/data/feed.json을 갱신하고 웹 푸시로 알린다.
+// KOPIS + Google 뉴스에서 공연 소식을 모아 site/data/feed.json을 갱신하고 웹 푸시로 알린다.
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import webpush from 'web-push';
@@ -53,25 +53,24 @@ export async function kopis(artists, today, env) {
   return out;
 }
 
-export async function naver(artists, now, env) {
-  const base = env.NAVER_BASE ?? 'https://openapi.naver.com/v1/search/news.json';
-  const headers = { 'X-Naver-Client-Id': env.NAVER_CLIENT_ID, 'X-Naver-Client-Secret': env.NAVER_CLIENT_SECRET };
+export async function news(artists, now, env) {
+  const base = env.NEWS_BASE ?? 'https://news.google.com/rss/search';
   const cutoff = now.getTime() - 14 * 864e5;
   const out = new Map();
-  for (const a of artists) for (const name of a.search) for (const word of ['콘서트', '공연', '티켓']) {
-    const j = JSON.parse(await get(`${base}?${new URLSearchParams({ query: `${name} ${word}`, display: 50, sort: 'date' })}`, headers));
-    for (const it of j.items ?? []) {
-      const title = L.decode(it.title), text = `${title} ${L.decode(it.description)}`;
-      const at = new Date(it.pubDate);
-      if (!(at.getTime() >= cutoff) || !L.mentions(title, a) || !L.isConcertNews(title) || L.isOverseasOnly(text)) continue;
-      const url = L.safeUrl(it.originallink) || L.safeUrl(it.link);
-      if (!url) continue;
-      out.set(`${a.id}:${url}`, {
-        id: `${a.id}:${url}`, artist: a.id, title, url, publishedAt: at.toISOString(),
-        ticket: /티켓|예매/.test(title), check: L.needsCheck(text, a),
-      });
+  for (const a of artists) for (const name of a.search) {
+    const q = `"${name}" (콘서트 OR 공연 OR 티켓 OR 팬미팅 OR 리사이틀) when:14d`;
+    const xml = await get(`${base}?${new URLSearchParams({ q, hl: 'ko', gl: 'KR', ceid: 'KR:ko' })}`);
+    if (!xml.includes('<rss')) throw new Error('뉴스 응답 형식이 달라요');
+    for (const it of L.blocks(xml, 'item')) {
+      const press = L.decode(it.match(/<source[^>]*>([\s\S]*?)<\/source>/)?.[1] ?? '');
+      let title = L.tag(it, 'title');
+      if (press && title.endsWith(` - ${press}`)) title = title.slice(0, -press.length - 3);
+      const at = new Date(L.tag(it, 'pubDate')), url = L.safeUrl(L.tag(it, 'link'));
+      if (!url || !(at.getTime() >= cutoff) || !L.mentions(title, a) || !L.isConcertNews(title) || L.isOverseasOnly(title)) continue;
+      const id = `${a.id}:${press}:${title}`;
+      out.set(id, { id, artist: a.id, title, press, url, publishedAt: at.toISOString(), ticket: /티켓|예매/.test(title), check: L.needsCheck(title, a) });
     }
-    await sleep(env.DELAY ?? 120);
+    await sleep(env.DELAY ?? 1000);
   }
   return [...out.values()];
 }
@@ -115,7 +114,7 @@ export async function run(env, now = new Date(), root = ROOT, push = send) {
     catch (e) { sources[key] = { status: 'error', message: e.message }; console.error(key, e.message); }
   };
   await step('kopis', env.KOPIS_KEY, async () => { feed.concerts = L.merge(feed.concerts, await kopis(artists, today, env), stamp); });
-  await step('naver', env.NAVER_CLIENT_ID && env.NAVER_CLIENT_SECRET, async () => { feed.news = L.merge(feed.news, await naver(artists, now, env), stamp); });
+  await step('news', true, async () => { feed.news = L.merge(feed.news, await news(artists, now, env), stamp); });
   feed.concerts = feed.concerts.filter((c) => ids.has(c.artist) && c.to >= today).sort((a, b) => a.from.localeCompare(b.from));
   const oldest = new Date(now.getTime() - NEWS_KEEP_DAYS * 864e5).toISOString();
   feed.news = feed.news.filter((n) => ids.has(n.artist) && n.publishedAt >= oldest).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
