@@ -5,17 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>공연 알리미</title>
-<meta name="theme-color" content="#0b6b57">
+<meta name="theme-color" content="#eef6ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141c2b" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="ghost-192.png">
+<link rel="apple-touch-icon" href="ghost-192.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1>공연 알리미</h1><p id="status">불러오는 중…</p></header>
+<header><img src="ghost-192.png" alt="" width="58" height="58"><div><h1>공연 알리미</h1><p id="status">불러오는 중…</p></div></header>
 <main>
   <p id="demo" hidden>예시 화면입니다. 아래 공연은 실제가 아닙니다.</p>
-  <div id="chips" role="group" aria-label="가수 선택"></div>
+  <div class="cols">
+    <section class="sheet" aria-label="달력" id="cal"></section>
+    <section aria-labelledby="h1">
+      <div id="chips" role="group" aria-label="가수 선택"></div>
+      <h2 id="h1">다가오는 공연</h2><div id="concerts"></div>
+    </section>
+  </div>
+  <div class="set">
   <details class="box" id="manage"><summary>가수 추가·삭제</summary>
     <form id="addform">
       <label for="aname">가수 이름</label>
@@ -49,9 +57,6 @@
       <p class="sub">GitHub 저장소의 Settings → Secrets and variables → Actions에 PUSH_DEVICES라는 이름으로 붙여넣으면 연결됩니다.</p>
     </div>
   </details>
-  <div class="cols">
-    <section aria-labelledby="h1"><h2 id="h1">다가오는 공연</h2><div id="concerts"></div></section>
-      <section aria-labelledby="h2"><h2 id="h2">달력</h2><div id="cal"></div></section>
   </div>
 </main>
 <script type="module" src="app.js"></script>

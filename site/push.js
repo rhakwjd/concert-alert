@@ -28,7 +28,7 @@ if (!('serviceWorker' in navigator && 'PushManager' in window && 'Notification' 
 } else {
   $('on').onclick = enable;
   $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('code').value); say('복사했어요.'); } catch { $('code').select(); say('코드를 길게 눌러 복사해 주세요.'); } };
-  $('try').onclick = async () => (await navigator.serviceWorker.ready).showNotification('인피니트 공연 (예시)', { body: '이런 모양으로 알림이 와요.', icon: 'icon-192.png' });
+  $('try').onclick = async () => (await navigator.serviceWorker.ready).showNotification('인피니트 공연 (예시)', { body: '이런 모양으로 알림이 와요.', icon: 'ghost-192.png' });
   say('새 공연 소식이 있을 때만 알림을 보내요.');
   try {
     const reg = await navigator.serviceWorker.register('sw.js');

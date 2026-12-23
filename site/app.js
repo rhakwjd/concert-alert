@@ -6,6 +6,9 @@ const load = async (f) => { const r = await fetch(`data/${f}`, { cache: 'no-cach
 const kst = (d) => new Date(new Date(d).getTime() + 9 * 3600e3).toISOString();
 const today = kst(Date.now()).slice(0, 10);
 const md = (d) => `${+d.slice(5, 7)}.${+d.slice(8, 10)}`;
+// 가수마다 스티커 색 하나. 글자는 항상 진한 남색이라 모두 밝은 색으로 둔다.
+const COLORS = ['#ffd38a', '#c9b8ff', '#9fdcff', '#ffb3c9', '#ffe873', '#a9e5b8', '#ffbd9e', '#a8e6de', '#e6b8ee', '#c8dd7e'];
+const color = (id) => COLORS[Math.max(0, artists.findIndex((a) => a.id === id)) % COLORS.length];
 let feed, artists, names, pick = 'all', month = today.slice(0, 7);
 
 const mine = (xs) => xs.filter((x) => pick === 'all' || x.artist === pick);
@@ -23,8 +26,9 @@ function concerts() {
   const xs = mine(feed.concerts).filter((c) => !c.to || c.to >= today);
   $('concerts').replaceChildren(...(xs.length ? xs.map((c) => {
     const n = !c.from ? null : Math.round((Date.parse(c.from) - Date.parse(today)) / 864e5);
-    return el('article', 'c',
-      el('div', 'd', el('b', '', c.from ? md(c.from) : '미정'), el('span', '', n === null ? '' : n > 0 ? `D-${n}` : n === 0 ? '오늘' : '진행 중')),
+    const day = el('div', 'dt', el('b', '', c.from ? md(c.from) : '미정'), el('span', '', n === null ? '' : n > 0 ? `D-${n}` : n === 0 ? '오늘' : '진행 중'));
+    day.style.background = color(c.artist);
+    return el('article', 'ev', day,
       el('div', '', el('p', 'sub', names[c.artist], ...tags(c).filter(Boolean)), el('h3', '', c.title),
         el('p', '', c.venue), el('p', 'sub', !c.from ? '날짜가 나오면 자동으로 채워져요' : c.from === c.to ? c.from : `${c.from} ${c.days ? '·' : '~'} ${c.to}`), c.time ? el('p', 'sub', c.time) : null,
         el('div', 'links', ...c.tickets.map((t) => link(`${t.name} 예매`, t.url)), link(c.source === 'news' ? `출처 기사${c.press ? ` (${c.press})` : ''}` : 'KOPIS 상세', c.url))));
@@ -38,10 +42,14 @@ function cal() {
   for (let i = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(); i > 0; i--) g.append(el('span'));
   for (let d = 1; d <= last; d++) {
     const iso = `${month}-${String(d).padStart(2, '0')}`;
-    g.append(el('span', `${xs.some((c) => (c.days ? c.days.includes(iso) : c.from <= iso && iso <= c.to)) ? 'on' : ''} ${iso === today ? 'today' : ''}`.trim(), String(d)));
+    const who = [...new Set(xs.filter((c) => (c.days ? c.days.includes(iso) : c.from <= iso && iso <= c.to)).map((c) => color(c.artist)))];
+    const mark = el('i', `${who.length ? 'on' : ''} ${iso === today ? 'today' : ''}`.trim(), String(d));
+    // 같은 날 공연이 겹치면 스티커 한 장을 색 수만큼 나눠 칠한다.
+    if (who.length) mark.style.background = `linear-gradient(120deg, ${who.map((c, i) => `${c} ${(i / who.length) * 100}% ${((i + 1) / who.length) * 100}%`).join(', ')})`;
+    g.append(el('span', '', mark));
   }
   const inMonth = xs.filter((c) => c.from.slice(0, 7) <= month && c.to.slice(0, 7) >= month);
-  const list = el('div', '', ...(inMonth.length ? inMonth.map((c) => el('p', '', `${md(c.from)} ${[names[c.artist], c.venue].filter(Boolean).join(' · ')}`)) : [el('p', 'sub', '이 달에는 공연이 없어요.')]));
+  const list = el('div', '', ...(inMonth.length ? inMonth.map((c) => { const dot = el('span', 'dot'); dot.style.background = color(c.artist); return el('p', '', dot, `${md(c.from)} ${[names[c.artist], c.venue].filter(Boolean).join(' · ')}`); }) : [el('p', 'sub', '이 달에는 공연이 없어요.')]));
   list.id = 'callist';
   $('cal').replaceChildren(el('div', 'nav', move(-1, '이전 달'), el('strong', '', `${y}년 ${m}월`), move(1, '다음 달')), g, list);
 }
@@ -50,6 +58,9 @@ function render() { chips(); concerts(); cal(); }
 try {
   [artists, feed] = await Promise.all([load('artists.json'), load(demo ? 'demo.json' : 'feed.json')]);
   names = Object.fromEntries(artists.map((a) => [a.id, a.name]));
+  // 이번 달에 공연이 없으면 가장 가까운 공연이 있는 달을 먼저 보여준다.
+  const dated = feed.concerts.filter((c) => c.from && c.to >= today);
+  if (dated.length && !dated.some((c) => c.from.slice(0, 7) <= month)) month = dated[0].from.slice(0, 7);
   $('demo').hidden = !demo;
   const label = { kopis: 'KOPIS', news: '뉴스 검색', push: '푸시 알림' };
   const bad = Object.entries(feed.sources).filter(([, s]) => s.status !== 'ok').map(([k, s]) => `${label[k]} ${s.status === 'off' ? '미설정' : '오류'}`);
