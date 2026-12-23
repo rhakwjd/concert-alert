@@ -10,7 +10,7 @@ let feed, artists, names, pick = 'all', month = today.slice(0, 7);
 
 const mine = (xs) => xs.filter((x) => pick === 'all' || x.artist === pick);
 const isNew = (x) => Date.now() - Date.parse(x.firstSeen) < 3 * 864e5;
-const tags = (x) => [isNew(x) ? el('span', 'tag', '새 소식') : null, x.check ? el('span', 'tag w', '확인 필요') : null];
+const tags = (x) => [x.source === 'news' ? el('span', 'tag w', '기사 기준') : null, isNew(x) ? el('span', 'tag', '새 소식') : null, x.check ? el('span', 'tag w', '확인 필요') : null];
 
 function chips() {
   $('chips').replaceChildren(...[{ id: 'all', name: '전체' }, ...artists].map((a) => {
@@ -20,44 +20,38 @@ function chips() {
   }));
 }
 function concerts() {
-  const xs = mine(feed.concerts).filter((c) => c.to >= today);
+  const xs = mine(feed.concerts).filter((c) => !c.to || c.to >= today);
   $('concerts').replaceChildren(...(xs.length ? xs.map((c) => {
-    const n = Math.round((Date.parse(c.from) - Date.parse(today)) / 864e5);
+    const n = !c.from ? null : Math.round((Date.parse(c.from) - Date.parse(today)) / 864e5);
     return el('article', 'c',
-      el('div', 'd', el('b', '', md(c.from)), el('span', '', n > 0 ? `D-${n}` : n === 0 ? '오늘' : '진행 중')),
+      el('div', 'd', el('b', '', c.from ? md(c.from) : '미정'), el('span', '', n === null ? '' : n > 0 ? `D-${n}` : n === 0 ? '오늘' : '진행 중')),
       el('div', '', el('p', 'sub', names[c.artist], ...tags(c).filter(Boolean)), el('h3', '', c.title),
-        el('p', '', c.venue), el('p', 'sub', c.from === c.to ? c.from : `${c.from} ~ ${c.to}`), c.time ? el('p', 'sub', c.time) : null,
-        el('div', 'links', ...c.tickets.map((t) => link(`${t.name} 예매`, t.url)), link('KOPIS 상세', c.url))));
-  }) : [el('p', 'empty', '등록된 국내 공연이 아직 없어요. 새로 올라오면 여기에 표시됩니다.')]));
-}
-function news() {
-  const xs = mine(feed.news).slice(0, 20);
-  $('news').replaceChildren(...(xs.length ? xs.map((n) => el('div', 'n', link(n.title, n.url),
-    el('p', 'sub', [names[n.artist], n.press, md(kst(n.publishedAt))].filter(Boolean).join(' · '), n.ticket ? el('span', 'tag', '티켓') : '', ...tags(n).filter(Boolean))))
-    : [el('p', 'empty', '최근 공연 기사가 없어요.')]));
+        el('p', '', c.venue), el('p', 'sub', !c.from ? '날짜가 나오면 자동으로 채워져요' : c.from === c.to ? c.from : `${c.from} ${c.days ? '·' : '~'} ${c.to}`), c.time ? el('p', 'sub', c.time) : null,
+        el('div', 'links', ...c.tickets.map((t) => link(`${t.name} 예매`, t.url)), link(c.source === 'news' ? `출처 기사${c.press ? ` (${c.press})` : ''}` : 'KOPIS 상세', c.url))));
+  }) : [el('p', 'empty', '아직 찾은 국내 공연이 없어요. 새로 올라오면 여기에 표시됩니다.')]));
 }
 function cal() {
   const [y, m] = month.split('-').map(Number), last = new Date(Date.UTC(y, m, 0)).getUTCDate();
   const move = (k, label) => { const b = el('button', '', k < 0 ? '‹' : '›'); b.type = 'button'; b.setAttribute('aria-label', label);
     b.onclick = () => { month = new Date(Date.UTC(y, m - 1 + k, 1)).toISOString().slice(0, 7); cal(); $('cal').querySelector(`[aria-label="${label}"]`).focus(); }; return b; };
-  const xs = mine(feed.concerts), g = el('div', 'g', ...'일월화수목금토'.split('').map((d) => el('span', 'sub', d)));
+  const xs = mine(feed.concerts).filter((c) => c.from), g = el('div', 'g', ...'일월화수목금토'.split('').map((d) => el('span', 'sub', d)));
   for (let i = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(); i > 0; i--) g.append(el('span'));
   for (let d = 1; d <= last; d++) {
     const iso = `${month}-${String(d).padStart(2, '0')}`;
-    g.append(el('span', `${xs.some((c) => c.from <= iso && iso <= c.to) ? 'on' : ''} ${iso === today ? 'today' : ''}`.trim(), String(d)));
+    g.append(el('span', `${xs.some((c) => (c.days ? c.days.includes(iso) : c.from <= iso && iso <= c.to)) ? 'on' : ''} ${iso === today ? 'today' : ''}`.trim(), String(d)));
   }
   const inMonth = xs.filter((c) => c.from.slice(0, 7) <= month && c.to.slice(0, 7) >= month);
-  const list = el('div', '', ...(inMonth.length ? inMonth.map((c) => el('p', '', `${md(c.from)} ${names[c.artist]} · ${c.venue}`)) : [el('p', 'sub', '이 달에는 공연이 없어요.')]));
+  const list = el('div', '', ...(inMonth.length ? inMonth.map((c) => el('p', '', `${md(c.from)} ${[names[c.artist], c.venue].filter(Boolean).join(' · ')}`)) : [el('p', 'sub', '이 달에는 공연이 없어요.')]));
   list.id = 'callist';
   $('cal').replaceChildren(el('div', 'nav', move(-1, '이전 달'), el('strong', '', `${y}년 ${m}월`), move(1, '다음 달')), g, list);
 }
-function render() { chips(); concerts(); news(); cal(); }
+function render() { chips(); concerts(); cal(); }
 
 try {
   [artists, feed] = await Promise.all([load('artists.json'), load(demo ? 'demo.json' : 'feed.json')]);
   names = Object.fromEntries(artists.map((a) => [a.id, a.name]));
   $('demo').hidden = !demo;
-  const label = { kopis: 'KOPIS', news: 'Google 뉴스', push: '푸시 알림' };
+  const label = { kopis: 'KOPIS', news: '뉴스 검색', push: '푸시 알림' };
   const bad = Object.entries(feed.sources).filter(([, s]) => s.status !== 'ok').map(([k, s]) => `${label[k]} ${s.status === 'off' ? '미설정' : '오류'}`);
   $('status').textContent = (feed.updatedAt ? `마지막 확인 ${kst(feed.updatedAt).slice(0, 16).replace('T', ' ')}` : '아직 한 번도 확인하지 않았어요') + (bad.length ? ` · ${bad.join(', ')}` : '');
   render();

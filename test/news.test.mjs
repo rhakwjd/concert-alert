@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import * as N from '../scripts/news.mjs';
+import { combine } from '../scripts/collect.mjs';
+const artists = JSON.parse(await readFile(new URL('./artists.fixture.json', import.meta.url)));
+const by = (id) => artists.find((a) => a.id === id);
+const pub = '2026-12-21T00:00:00Z';
+
+test('기사 거르기', () => {
+  const yes = [['sungkyu', "김성규, 솔로 15주년 콘서트 'LV5' 추가 포스터 공개"], ['sungkyu', '인피니트 김성규, 서울부터 마카오까지… 솔로 데뷔 15주년 아시아 투어 개최']];
+  const no = [['82major', '82메이저, 美 투어 성공적 마무리.."다음 컴백 준비"'], ['taeyeon', '[공지] TAEYEON CONCERT - F.L.Y. in Taipei 선예매 안내'], ['infinite', '레벨 인피니트 니케, 오케스트라 콘서트 2027년 3월 개최'], ['infinite', '인피니트 김성규, 올림픽홀서 콘서트 개최'], ['taeyeon', '태연, 콘서트 때 쌀밥 먹는 이유']];
+  for (const [a, t] of yes) assert(N.isUpcoming(t, by(a)), t);
+  for (const [a, t] of no) assert(!N.isUpcoming(t, by(a)), t);
+});
+test('기사에서 날짜 뽑기', () => {
+  const one = (t) => N.findDates(t, pub).map((d) => [d.from, d.to, d.venue, !!d.days]);
+  assert.deepEqual(one('내년 1월 29일부터 31일까지 3일간 서울 올림픽공원 올림픽홀에서 개최한다').map((x) => x.slice(0, 2)), [['2027-01-29', '2027-01-31']]);
+  assert.deepEqual(one('내년 2월 24일과 27일 서울 서초구 예술의전당 콘서트홀에서 공연을 개최한다'), [['2027-02-24', '2027-02-27', '예술의전당 콘서트홀', true]]);
+  assert.deepEqual(one('1월 5일 오후 8시 티켓 예매가 열린다'), []);
+  assert.deepEqual(one('2월 7일 쿠알라룸푸르에서 공연을 연다'), []);
+});
+test('KOPIS 등록 시 교체, 날짜가 나오면 다시 알림', () => {
+  const n = { id: 's:news:lv5', key: 'lv5', artist: 's', source: 'news', title: 'LV5', from: null, to: null };
+  let c = combine([], [], [n], 't1'); assert.equal(c.length, 1); c[0].notified = true;
+  c = combine(c, [], [{ ...n, from: '2027-01-29', to: '2027-01-31' }], 't2'); assert.equal(c[0].notified, false); c[0].notified = true;
+  c = combine(c, [], [n], 't3'); assert.equal(c[0].from, '2027-01-29');
+  c = combine(c, [{ id: 's:PF', artist: 's', source: 'kopis', title: "KIMSUNGKYU 'LV5 : LEGACY'", from: '2027-01-29', to: '2027-01-31' }], [n], 't4');
+  assert.deepEqual(c.map((x) => [x.id, x.notified]), [['s:PF', true]]);
+});

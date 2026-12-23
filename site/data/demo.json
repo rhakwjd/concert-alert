@@ -1,4 +1,65 @@
-{"updatedAt":"2026-12-23T10:43:00Z","sources":{},"concerts":[
-{"id":"a","artist":"infinite","title":"[예시] 인피니트 단체 콘서트","venue":"예시 공연장 A","from":"2027-01-16","to":"2027-01-17","time":"토요일(18:00), 일요일(17:00)","tickets":[{"name":"예시 예매처","url":"https://example.com"}],"url":"https://example.com","firstSeen":"2026-12-23T00:00:00Z","check":false},
-{"id":"b","artist":"youra","title":"[예시] 유라 단독 공연","venue":"예시 공연장 B","from":"2027-02-06","to":"2027-02-06","time":"토요일(19:00)","tickets":[],"url":"https://example.com","firstSeen":"2026-12-10T00:00:00Z","check":true}],
-"news":[{"id":"c","artist":"seongjincho","title":"[예시] 조성진 리사이틀 티켓 예매 안내","url":"https://example.com","publishedAt":"2026-12-22T03:00:00Z","firstSeen":"2026-12-22T10:00:00Z","ticket":true,"check":false}]}
+{
+ "updatedAt": "2026-12-23T10:43:00Z",
+ "sources": {},
+ "concerts": [
+  {
+   "id": "a",
+   "artist": "infinite",
+   "title": "[예시] 인피니트 단체 콘서트",
+   "venue": "예시 공연장 A",
+   "from": "2027-01-16",
+   "to": "2027-01-17",
+   "time": "토요일(18:00), 일요일(17:00)",
+   "tickets": [
+    {
+     "name": "예시 예매처",
+     "url": "https://example.com"
+    }
+   ],
+   "url": "https://example.com",
+   "firstSeen": "2026-12-23T00:00:00Z",
+   "check": false
+  },
+  {
+   "id": "b",
+   "artist": "youra",
+   "title": "[예시] 유라 단독 공연",
+   "venue": "예시 공연장 B",
+   "from": "2027-02-06",
+   "to": "2027-02-06",
+   "time": "토요일(19:00)",
+   "tickets": [],
+   "url": "https://example.com",
+   "firstSeen": "2026-12-10T00:00:00Z",
+   "check": true
+  },
+  {
+   "id": "c",
+   "artist": "sungkyu",
+   "source": "news",
+   "title": "[예시] 기사로 찾은 공연",
+   "venue": "예시 공연장 C",
+   "from": "2027-02-20",
+   "to": "2027-02-21",
+   "tickets": [],
+   "url": "https://example.com",
+   "press": "예시일보",
+   "firstSeen": "2026-12-23T00:00:00Z",
+   "check": false
+  },
+  {
+   "id": "d",
+   "artist": "illit",
+   "source": "news",
+   "title": "[예시] 날짜 미정 공연",
+   "venue": "",
+   "from": null,
+   "to": null,
+   "tickets": [],
+   "url": "https://example.com",
+   "press": "예시일보",
+   "firstSeen": "2026-12-23T00:00:00Z",
+   "check": false
+  }
+ ]
+}

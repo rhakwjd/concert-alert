@@ -24,13 +24,6 @@ export function hasTerm(text, term) {
 export const needsCheck = (text, artist) =>
   artist.confirm.length > 0 && !artist.confirm.some((c) => hasTerm(text, c));
 
-const CONCERT = /콘서트|단독 ?공연|내한|팬 ?미팅|팬 ?콘|리사이틀|독주회|협연|페스티벌|티켓|예매|앙코르|앵콜|투어|concert/i;
-const DOMESTIC = /서울|부산|대구|인천|광주|대전|울산|수원|고양|성남|용인|통영|제주|전주|창원|천안|청주|강릉|춘천|국내|한국|KSPO|올림픽|고척|잠실|예술의전당|롯데콘서트홀|킨텍스|인스파이어|장충|블루스퀘어/i;
-const OVERSEAS = /일본|도쿄|오사카|나고야|후쿠오카|요코하마|사이타마|대만|타이베이|홍콩|마카오|방콕|태국|싱가포르|자카르타|마닐라|쿠알라룸푸르|미국|북미|남미|유럽|뉴욕|런던|파리|베를린|해외|월드 ?투어|아시아 ?투어/i;
-export const isConcertNews = (text) => CONCERT.test(text);
-/** 해외 지명만 있고 국내 단서가 없으면 해외 공연 소식으로 본다. */
-export const isOverseasOnly = (text) => OVERSEAS.test(text) && !DOMESTIC.test(text);
-
 export const kstDate = (d = new Date()) => new Date(d.getTime() + 9 * 3600e3).toISOString().slice(0, 10);
 export const addDays = (iso, n) => new Date(Date.parse(iso) + n * 864e5).toISOString().slice(0, 10);
 /** KOPIS 조회 기간 제한에 맞춰 31일 이하 구간으로 나눈다. */

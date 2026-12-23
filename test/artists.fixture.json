@@ -1,0 +1,10 @@
+[
+  {"id":"p1harmony","name":"피원하모니","search":["피원하모니","P1Harmony"],"exclude":[],"confirm":[]},
+  {"id":"illit","name":"아일릿","search":["아일릿","ILLIT"],"exclude":[],"confirm":[]},
+  {"id":"82major","name":"82메이저","search":["82메이저","82MAJOR"],"exclude":[],"confirm":[]},
+  {"id":"taeyeon","name":"태연","search":["태연","TAEYEON"],"exclude":["태연하","태연한","태연히","태연스","김태연"],"confirm":[]},
+  {"id":"infinite","name":"인피니트","search":["인피니트","INFINITE"],"exclude":["레벨 인피니트","인피니트 워","인피니티"],"confirm":["성규","동우","우현","성열","성종","INFINITE"],"skip":["김성규","남우현","장동우","이성열"]},
+  {"id":"sungkyu","name":"성규","search":["김성규","성규","KIMSUNGKYU","KIM SUNG KYU","SUNGKYU"],"exclude":["개그맨 김성규","배우 김성규","코미디언 김성규"],"confirm":["인피니트","INFINITE","KIMSUNGKYU","KIM SUNG KYU","SUNGKYU"]},
+  {"id":"youra","name":"유라(youra)","search":["youra","유라"],"exclude":["유라시아"],"confirm":["youra"]},
+  {"id":"seongjincho","name":"조성진","search":["조성진","Seong-Jin Cho"],"exclude":[],"confirm":["피아니스트","피아노","쇼팽","리사이틀","필하모닉","오케스트라","협연"]}
+]

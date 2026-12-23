@@ -15,7 +15,6 @@ button[aria-pressed=true]{background:var(--key);border-color:var(--key);color:va
 .d{text-align:center;font-variant-numeric:tabular-nums}.d b{display:block;font-size:22px;line-height:1.2}.d span{font-size:13px;color:var(--key);font-weight:700}
 a{color:var(--key)}.links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}.links a{padding:4px 0}
 .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:6px;background:var(--key);color:var(--on)}.tag.w{background:var(--warnbg);color:var(--warn)}
-.n{padding:12px 0;border-bottom:1px solid var(--line)}.n a{display:block;color:var(--ink);text-decoration:none}.n a:hover{text-decoration:underline}
 .nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
 .g>*{padding:7px 0;border-radius:6px}.g .on{background:var(--key);color:var(--on);font-weight:700}.g .today{box-shadow:inset 0 0 0 2px var(--key)}
