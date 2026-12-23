@@ -3,7 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import webpush from 'web-push';
 import * as L from './lib.mjs';
-import { findConcerts, eventKey } from './news.mjs';
+import { findConcerts, eventKey, contradicted, RULE } from './news.mjs';
 
 const ROOT = new URL('../site/data/', import.meta.url);
 const DAYS_AHEAD = 217; // 약 7개월
@@ -76,13 +76,14 @@ export async function kopis(artists, today, env, seen = {}) {
       check: L.needsCheck(`${title} ${cast}`, a),
     });
   }
-  return { concerts: out, left: Math.max(0, unread.length - MAX_NEW_DETAILS) };
+  const listed = [...rows].map(([id, r]) => ({ title: L.tag(r, 'prfnm'), venue: L.tag(r, 'fcltynm'), from: L.tag(r, 'prfpdfrom').replaceAll('.', '-'), to: L.tag(r, 'prfpdto').replaceAll('.', '-'), cast: seen[id]?.[1] ?? '' }));
+  return { concerts: out, listed, left: Math.max(0, unread.length - MAX_NEW_DETAILS) };
 }
 const GENRES_NAME = /대중음악|서양음악|클래식/;
 
 /** KOPIS에 등록된 공연은 KOPIS 정보로 바꾸고, 기사로만 찾은 공연은 그대로 둔다. */
 export function combine(old, fromKopis, fromNews, now) {
-  const kopisOld = old.filter((c) => c.source !== 'news'), newsOld = old.filter((c) => c.source === 'news');
+  const kopisOld = old.filter((c) => c.source !== 'news'), newsOld = old.filter((c) => c.source === 'news' && (c.key || c.rule === RULE));
   const kopis = L.merge(kopisOld, fromKopis, now);
   const fresh = fromNews.map((n) => {
     const prev = newsOld.find((x) => x.id === n.id);
@@ -131,16 +132,17 @@ export async function run(env, now = new Date(), root = ROOT, push = send) {
     try { await fn(); sources[key] = { status: 'ok' }; }
     catch (e) { sources[key] = { status: 'error', message: e.message }; console.error(key, e.message); }
   };
-  let fromKopis = [], fromNews = [], seen = {};
+  let fromKopis = [], fromNews = [], listed = [], seen = {};
   try { seen = await read('kopis-seen.json'); } catch { /* 첫 실행 */ }
   await step('kopis', env.KOPIS_KEY, async () => {
     const r = await kopis(artists, today, env, seen);
-    fromKopis = r.concerts;
+    fromKopis = r.concerts; listed = r.listed;
     if (r.left) console.log(`출연진을 확인할 공연이 ${r.left}건 남음`);
   });
   await step('news', true, async () => { fromNews = await findConcerts(artists, now, { get, env, sleep }); });
   const old = new Date(now.getTime() - UNDATED_KEEP_DAYS * 864e5).toISOString();
   feed.concerts = combine(feed.concerts, fromKopis, fromNews, stamp)
+    .filter((c) => c.source !== 'news' || !contradicted(c, artists.find((a) => a.id === c.artist) ?? artists[0], listed))
     .filter((c) => ids.has(c.artist) && (c.to ? c.to >= today : c.firstSeen >= old))
     .sort((a, b) => (a.from ?? '9').localeCompare(b.from ?? '9'));
   delete feed.news;

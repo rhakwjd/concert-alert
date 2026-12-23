@@ -11,6 +11,8 @@ const AWAY = '일본|도쿄|오사카|나고야|후쿠오카|요코하마|사이
 const home = new RegExp(HOME, 'i'), away = new RegExp(AWAY, 'i');
 const VENUES = /KSPO ?DOME|올림픽홀|올림픽공원 ?(?:핸드볼경기장|SK핸드볼경기장|우리금융아트홀|뮤즈라이브|티켓링크 ?라이브 ?아레나)|핸드볼경기장|티켓링크 ?라이브 ?아레나|고척 ?스카이돔|잠실 ?실내체육관|잠실 ?종합운동장|장충체육관|화정체육관|인스파이어 ?아레나|킨텍스|벡스코|블루스퀘어[^\s,.에]{0,8}|(?:YES|예스) ?24 ?라이브 ?홀|명화 ?라이브 ?홀|무신사 ?개러지|노들섬|예술의전당(?: ?(?:콘서트홀|IBK챔버홀|IBK기업은행챔버홀))?|롯데콘서트홀|세종문화회관|통영국제음악당|부천아트센터|아트센터 ?인천|금호아트홀|경희대(?:학교)? ?평화의 ?전당|연세대(?:학교)? ?대강당|올림픽공원/i;
 
+const SOLO = /리사이틀|독주회|단독 ?공연/;
+
 /** 기사 제목이 이 가수의 국내 공연 예고인지 */
 export function isUpcoming(title, artist) {
   if (!L.mentions(title, artist) || (artist.skip ?? []).some((x) => L.hasTerm(title, x))) return false;
@@ -71,9 +73,25 @@ const strip = (html) => L.decode(html.replace(/<(script|style|noscript|header|fo
 
 /** 기사 본문에서 이 가수(또는 공연 이름)가 나오는 부근만 남긴다. 옆 기사 목록의 날짜를 집지 않기 위해서다. */
 export function relevant(text, artist, key) {
-  const parts = text.split(/(?<=[.!?]["'”’]?)\s+/), keep = new Set();
-  parts.forEach((p, i) => { if (L.mentions(p, artist) || (key && eventKey(p.replace(/[:：]/g, ' ')).includes(key))) { keep.add(i); keep.add(i + 1); } });
+  const parts = text.split(/(?<=[.!?]["'”’]?)\s+|(?<=다\.)/), keep = new Set(), classical = artist.confirm.includes('협연');
+  parts.forEach((p, i) => {
+    // "2019년 조성진과 협연한 뒤 8년 만의 내한"처럼 지난 공연을 말하는 문장은 근거가 아니다.
+    if (!key && PAST_TALK.test(p)) return;
+    if (!(L.mentions(p, artist) || (key && eventKey(p.replace(/[:：]/g, ' ')).includes(key)))) return;
+    keep.add(i);
+    // 협연은 다른 출연자의 공연 기사에 이름만 나오는 일이 많아, 이름과 날짜가 같은 문장에 있어야 한다.
+    if (!classical || key) keep.add(i + 1);
+  });
   return [...keep].sort((a, b) => a - b).map((i) => parts[i] ?? '').join(' ');
+}
+const PAST_TALK = /(?:협연|공연|연주|내한)(?:한|했던) ?(?:뒤|후|바|적|이후|이래)?|이후 ?\d+년 ?만|20(?:0\d|1\d|2[0-5])년/;
+
+/** 같은 날 같은 장소의 KOPIS 공연이 있는데 출연진에 이 가수가 없으면 잘못 찾은 것으로 본다. */
+export function contradicted(n, artist, listed) {
+  if (!n.from) return false;
+  const v = (s) => eventKey(s.replace(/\(.*?\)|\[.*?\]/g, ''));
+  const same = listed.filter((k) => k.cast && k.from <= n.to && n.from <= k.to && n.venue && (v(k.venue).includes(v(n.venue).slice(0, 5))));
+  return !n.key && same.length > 0 && !same.some((k) => L.mentions(`${k.title} ${k.cast}`, artist));
 }
 
 const words = (t) => new Set(t.replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter((w) => w.length > 1));
@@ -81,6 +99,7 @@ const words = (t) => new Set(t.replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).fil
 const similar = (a, b) => { const y = words(b); return [...words(a)].filter((w) => y.has(w)).length >= 3; };
 const bingUrl = (link) => { try { return L.safeUrl(new URL(link).searchParams.get('url')); } catch { return ''; } };
 
+export const RULE = 2; // 찾는 규칙이 바뀌면 올린다. 이름 없이 옛 규칙으로 찾은 공연은 버린다.
 export async function findConcerts(artists, now, { get, env, sleep }) {
   const google = env.GOOGLE_BASE ?? 'https://news.google.com/rss/search', bing = env.BING_BASE ?? 'https://www.bing.com/news/search';
   const wait = () => sleep(env.DELAY ?? 1000), cutoff = now.getTime() - 45 * 864e5, today = L.kstDate(now);
@@ -102,6 +121,7 @@ export async function findConcerts(artists, now, { get, env, sleep }) {
 
   const out = [];
   for (const a of artists) {
+    const classical = a.confirm.includes('협연');
     const usable = (xs) => xs.filter((x) => x.url && x.at.getTime() >= cutoff && isUpcoming(x.title, a));
     const arts = [];
     for (const name of a.search) {
@@ -147,7 +167,7 @@ export async function findConcerts(artists, now, { get, env, sleep }) {
           v.total += d.score; v.venue ||= d.venue; votes.set(k, v);
         }
       };
-      for (const x of g.items) vote(x, `${x.title}. ${x.text}`);
+      for (const x of g.items) vote(x, `${isUpcoming(x.title, a) && !classical ? `${x.title}. ` : ''}${relevant(x.text, a, key)}`);
       const pages = g.items.filter((x) => x.direct && !/(^|\.)msn\.com$/.test(new URL(x.url).hostname));
       for (const x of [...new Map(pages.map((x) => [x.url, x])).values()].slice(0, 5)) {
         try { vote(x, relevant(strip(await get(x.url)), a, key)); } catch { /* 읽지 못한 기사는 건너뛴다 */ }
@@ -157,10 +177,10 @@ export async function findConcerts(artists, now, { get, env, sleep }) {
       const latest = [...g.items].sort((p, q) => q.at - p.at)[0], src = best?.item ?? latest;
       const venue = best?.venue || g.items.map((x) => `${x.title} ${x.text}`.match(VENUES)?.[0]).find(Boolean) || '';
       // 이름도 날짜도 모르면 공연이 확실한 표현이 있을 때만 올린다.
-      if (!key && !best && !STRONG.test(latest.title)) continue;
+      if (!key && !best && (classical ? !SOLO.test(latest.title) : !STRONG.test(latest.title))) continue;
       const all = g.items.map((x) => `${x.title} ${x.text}`).join(' ');
       out.push({
-        id: `${a.id}:news:${key || 'unnamed'}`, artist: a.id, source: 'news', key, title: g.name || latest.title, venue,
+        id: `${a.id}:news:${key || 'unnamed'}`, artist: a.id, source: 'news', rule: RULE, key, title: g.name || latest.title, venue,
         from: best?.from ?? null, to: best?.to ?? null, days: best?.days ?? null, tickets: [], url: src.url, press: src.press, check: L.needsCheck(all, a),
       });
     }

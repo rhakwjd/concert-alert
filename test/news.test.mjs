@@ -28,3 +28,13 @@ test('KOPIS 등록 시 교체, 날짜가 나오면 다시 알림', () => {
   c = combine(c, [{ id: 's:PF', artist: 's', source: 'kopis', title: "KIMSUNGKYU 'LV5 : LEGACY'", from: '2027-01-29', to: '2027-01-31' }], [n], 't4');
   assert.deepEqual(c.map((x) => [x.id, x.notified]), [['s:PF', true]]);
 });
+test('남의 공연에 이름만 나온 기사는 뺀다', () => {
+  const cho = by('seongjincho');
+  const text = '이반 피셔와 부다페스트 페스티벌 오케스트라는 내년 2월 24일과 27일 서울 예술의전당 콘서트홀에서 내한 공연을 개최한다. 2019년 피아니스트 조성진과 협연한 뒤 8년 만의 내한이다. 공연은 내년 2월 24일 서울에서 열린다.';
+  assert.deepEqual(N.findDates(N.relevant(text, cho, ''), pub), []);
+  assert.equal(N.findDates(N.relevant('조성진이 내년 5월 10일 서울 예술의전당에서 리사이틀을 연다.', cho, ''), pub)[0].from, '2027-05-10');
+  const n = { artist: 'seongjincho', key: '', from: '2027-02-24', to: '2027-02-27', venue: '예술의전당 콘서트홀' };
+  const k = { title: '부다페스트 페스티벌 오케스트라', venue: '예술의전당 [서울]', from: '2027-02-24', to: '2027-02-24' };
+  assert(N.contradicted(n, cho, [{ ...k, cast: '선우예권' }]) && !N.contradicted(n, cho, [{ ...k, cast: '조성진' }]));
+  assert.deepEqual(combine([{ id: 'x', source: 'news', key: '', ...n }], [], [], 't'), []);
+});
