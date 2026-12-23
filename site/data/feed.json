@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T07:11:39.083Z",
+ "updatedAt": "2026-12-23T07:13:18.734Z",
  "sources": {
   "kopis": {
    "status": "ok"
@@ -226,6 +226,18 @@
    "ticket": false,
    "check": false,
    "firstSeen": "2026-12-23T07:11:39.083Z",
+   "notified": false
+  },
+  {
+   "id": "taeyeon:브런치:정규 4장, 콘서트 7번: 숫자로 본 태연의 10년",
+   "artist": "taeyeon",
+   "title": "정규 4장, 콘서트 7번: 숫자로 본 태연의 10년",
+   "press": "브런치",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0tVUdGV1BqTEtiajBMWU5OTTBBd3NGYkJuemZ2TjFPVnhfMlFDRVpQUTgxbnUtdEJoRzJLeFdFSUZYWk9rWUFWOExaU3JaZDhQ?oc=5",
+   "publishedAt": "2026-12-20T05:51:39.000Z",
+   "ticket": false,
+   "check": true,
+   "firstSeen": "2026-12-23T07:13:18.734Z",
    "notified": false
   },
   {
