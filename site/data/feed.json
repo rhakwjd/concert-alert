@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T07:53:40.287Z",
+ "updatedAt": "2026-12-23T08:08:32.904Z",
  "sources": {
   "kopis": {
    "status": "ok"
@@ -51,25 +51,8 @@
    "check": false,
    "firstSeen": "2026-12-23T07:28:07.673Z",
    "notified": true,
-   "rule": 2
-  },
-  {
-   "id": "aa2f895ae65:news:unnamed",
-   "artist": "aa2f895ae65",
-   "source": "news",
-   "rule": 2,
-   "key": "",
-   "title": "엔하이픈, 중동 첫 단독 공연 나선다…4월 아부다비서 ‘BLOOD SAGA’",
-   "venue": "",
-   "from": null,
-   "to": null,
-   "days": null,
-   "tickets": [],
-   "url": "https://www.newsen.com/news_view.php?uid=202612141533112410",
-   "press": "뉴스엔",
-   "check": false,
-   "firstSeen": "2026-12-23T07:53:40.287Z",
-   "notified": true
+   "rule": 3,
+   "region": "home"
   }
  ]
 }
