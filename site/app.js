@@ -10,7 +10,7 @@ let feed, artists, names, pick = 'all', month = today.slice(0, 7);
 
 const mine = (xs) => xs.filter((x) => pick === 'all' || x.artist === pick);
 const isNew = (x) => Date.now() - Date.parse(x.firstSeen) < 3 * 864e5;
-const tags = (x) => [x.source === 'news' ? el('span', 'tag w', '기사 기준') : null, isNew(x) ? el('span', 'tag', '새 소식') : null, x.check ? el('span', 'tag w', '확인 필요') : null];
+const tags = (x) => [x.source === 'news' ? el('span', 'tag w', '기사 기준') : null, isNew(x) ? el('span', 'tag', '새 소식') : null, x.region === 'unknown' ? el('span', 'tag w', '국내 확인 필요') : null, x.check ? el('span', 'tag w', '확인 필요') : null];
 
 function chips() {
   $('chips').replaceChildren(...[{ id: 'all', name: '전체' }, ...artists].map((a) => {

@@ -2,14 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import * as N from '../scripts/news.mjs';
-import { combine } from '../scripts/collect.mjs';
+import { combine, messages } from '../scripts/collect.mjs';
 const artists = JSON.parse(await readFile(new URL('./artists.fixture.json', import.meta.url)));
 const by = (id) => artists.find((a) => a.id === id);
 const pub = '2026-12-21T00:00:00Z';
 
 test('기사 거르기', () => {
   const yes = [['sungkyu', "김성규, 솔로 15주년 콘서트 'LV5' 추가 포스터 공개"], ['sungkyu', '인피니트 김성규, 서울부터 마카오까지… 솔로 데뷔 15주년 아시아 투어 개최']];
-  const no = [['82major', '82메이저, 美 투어 성공적 마무리.."다음 컴백 준비"'], ['taeyeon', '[공지] TAEYEON CONCERT - F.L.Y. in Taipei 선예매 안내'], ['infinite', '레벨 인피니트 니케, 오케스트라 콘서트 2027년 3월 개최'], ['infinite', '인피니트 김성규, 올림픽홀서 콘서트 개최'], ['taeyeon', '태연, 콘서트 때 쌀밥 먹는 이유']];
+  const no = [['taeyeon', '태연, 중동 첫 단독 공연 나선다…4월 아부다비서 ‘F.L.Y.’'], ['82major', '82메이저, 美 투어 성공적 마무리.."다음 컴백 준비"'], ['taeyeon', '[공지] TAEYEON CONCERT - F.L.Y. in Taipei 선예매 안내'], ['infinite', '레벨 인피니트 니케, 오케스트라 콘서트 2027년 3월 개최'], ['infinite', '인피니트 김성규, 올림픽홀서 콘서트 개최'], ['taeyeon', '태연, 콘서트 때 쌀밥 먹는 이유']];
   for (const [a, t] of yes) assert(N.isUpcoming(t, by(a)), t);
   for (const [a, t] of no) assert(!N.isUpcoming(t, by(a)), t);
 });
@@ -37,4 +37,11 @@ test('남의 공연에 이름만 나온 기사는 뺀다', () => {
   const k = { title: '부다페스트 페스티벌 오케스트라', venue: '예술의전당 [서울]', from: '2027-02-24', to: '2027-02-24' };
   assert(N.contradicted(n, cho, [{ ...k, cast: '선우예권' }]) && !N.contradicted(n, cho, [{ ...k, cast: '조성진' }]));
   assert.deepEqual(combine([{ id: 'x', source: 'news', key: '', ...n }], [], [], 't'), []);
+});
+test('국내 여부', () => {
+  assert.equal(N.region('[서울=뉴스핌] 김성규가 콘서트를 연다'), 'unknown'); assert.equal(N.region('서울 올림픽홀에서 연다'), 'home'); assert.equal(N.region('아부다비에서 연다'), 'away');
+  const n = { id: 's:news:x', key: 'x', artist: 's', source: 'news', title: 'X', from: null, to: null, venue: '', region: 'unknown' };
+  let c = combine([], [], [n], 't'); assert.equal(messages({ concerts: c }, [{ id: 's', name: 'S' }]).length, 0);
+  c = combine(c, [], [{ ...n, region: 'home' }], 't'); assert.equal(messages({ concerts: c }, [{ id: 's', name: 'S' }]).length, 1);
+  c = combine(c, [], [n], 't'); assert.equal(c[0].region, 'home');
 });

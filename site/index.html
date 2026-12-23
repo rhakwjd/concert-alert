@@ -26,12 +26,18 @@
       <input id="aconfirm" maxlength="200" autocomplete="off" placeholder="그룹명, 소속사">
       <button>추가하기</button>
     </form>
-    <form id="delform">
-      <label for="dname">목록에서 뺄 가수</label>
-      <p class="row"><select id="dname"></select><button>삭제하기</button></p>
-    </form>
+    <h3 class="sm">내 가수</h3>
+    <ul id="alist"></ul>
     <p id="managemsg" role="status"></p>
     <a id="manageopen" target="_blank" rel="noopener noreferrer" hidden>GitHub 화면이 안 열렸다면 여기를 누르세요</a>
+    <details id="keybox"><summary>바로 등록 연결</summary>
+      <p class="sub" id="keystate"></p>
+      <form id="keyform">
+        <label for="key">GitHub 토큰 (이 기기에만 저장돼요)</label>
+        <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_...">
+        <p class="row"><button>연결하기</button><button type="button" id="keyoff" hidden>연결 끊기</button></p>
+      </form>
+    </details>
   </details>
   <details class="box" id="push"><summary>휴대폰 알림 설정</summary>
     <p id="pushmsg" role="status"></p>

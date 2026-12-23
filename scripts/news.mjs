@@ -7,8 +7,12 @@ const PAST = /성료|마무리|마침표|마친|마치고|마쳤|성황|후기|�
 const OTHER = /연극|뮤지컬|개그|코미디|영화|드라마|라인업|시상식|음악중심|뮤직뱅크|앰버서더|게스트|시티데이|야구|축구/;
 const STRONG = /내한|단독 ?(?:콘서트|공연)|팬 ?미팅|팬 ?콘|리사이틀|독주회|협연|추가 좌석|예매/;
 const HOME = '서울|부산|대구|인천|광주|대전|울산|수원|고양|성남|용인|통영|제주|전주|창원|천안|청주|강릉|춘천|국내|한국|Seoul|Busan|KSPO|올림픽|고척|잠실|예술의전당|롯데콘서트홀|킨텍스|인스파이어|장충|블루스퀘어';
-const AWAY = '일본|도쿄|오사카|나고야|후쿠오카|요코하마|사이타마|고베|대만|타이베이|가오슝|홍콩|마카오|방콕|태국|싱가포르|자카르타|마닐라|쿠알라룸푸르|호찌민|하노이|상하이|베이징|미국|북미|남미|유럽|뉴욕|로스앤젤레스|시카고|런던|파리|베를린|빈에서|잘츠부르크|루체른|카네기홀|해외|월드 ?투어|美|日|中|英|獨|Japan|Tokyo|Osaka|Taipei|Kaohsiung|Macau|Hong ?Kong|Bangkok|Singapore|Jakarta|Manila|Kuala|America|USA|Europe';
+const AWAY = '일본|도쿄|오사카|나고야|후쿠오카|요코하마|사이타마|고베|대만|타이베이|가오슝|홍콩|마카오|방콕|태국|싱가포르|자카르타|마닐라|쿠알라룸푸르|호찌민|하노이|상하이|베이징|미국|북미|남미|유럽|뉴욕|로스앤젤레스|시카고|런던|파리|베를린|빈에서|잘츠부르크|루체른|카네기홀|해외|월드 ?투어|美|日|中 ?(?:투어|공연|콘서트)|英|獨|중동|아부다비|두바이|사우디|리야드|카타르|인도네시아|뭄바이|필리핀|베트남|캄보디아|말레이시아|호주|시드니|멜버른|캐나다|토론토|밴쿠버|멕시코|브라질|상파울루|칠레|아르헨티나|페루|독일|프랑스|영국|이탈리아|밀라노|스페인|마드리드|바르셀로나|네덜란드|암스테르담|스위스|오스트리아|튀르키예|이스탄불|애틀랜타|댈러스|휴스턴|라스베이거스|하와이|부도칸|무도관|교세라 ?돔|Abu ?Dhabi|Dubai|London|Paris|Japan|Tokyo|Osaka|Taipei|Kaohsiung|Macau|Hong ?Kong|Bangkok|Singapore|Jakarta|Manila|Kuala|America|USA|Europe';
 const home = new RegExp(HOME, 'i'), away = new RegExp(AWAY, 'i');
+// 국내 공연이라는 근거. "[서울=뉴시스]", "서울경제" 같은 기사 머리말과 매체 이름은 근거가 아니다.
+const LOCAL = /(?:서울|부산|대구|인천|광주|대전|울산|수원|고양|성남|용인|통영|전주|창원|천안|청주|강릉|춘천|제주)(?!\s*=|경제|신문|문화투데이|뉴스|일보|방송)|KSPO|케이스포|올림픽 ?(?:홀|공원|체조)|고척|잠실|예술의전당|롯데콘서트홀|킨텍스|인스파이어|장충|블루스퀘어|벡스코|엑스코|노들섬|세종문화회관/;
+/** 'home' 국내 확인, 'away' 해외, 'unknown' 근거 없음 */
+export const region = (text) => (LOCAL.test(text) ? 'home' : away.test(text) ? 'away' : 'unknown');
 const VENUES = /KSPO ?DOME|올림픽홀|올림픽공원 ?(?:핸드볼경기장|SK핸드볼경기장|우리금융아트홀|뮤즈라이브|티켓링크 ?라이브 ?아레나)|핸드볼경기장|티켓링크 ?라이브 ?아레나|고척 ?스카이돔|잠실 ?실내체육관|잠실 ?종합운동장|장충체육관|화정체육관|인스파이어 ?아레나|킨텍스|벡스코|블루스퀘어[^\s,.에]{0,8}|(?:YES|예스) ?24 ?라이브 ?홀|명화 ?라이브 ?홀|무신사 ?개러지|노들섬|예술의전당(?: ?(?:콘서트홀|IBK챔버홀|IBK기업은행챔버홀))?|롯데콘서트홀|세종문화회관|통영국제음악당|부천아트센터|아트센터 ?인천|금호아트홀|경희대(?:학교)? ?평화의 ?전당|연세대(?:학교)? ?대강당|올림픽공원/i;
 
 const SOLO = /리사이틀|독주회|단독 ?공연/;
@@ -99,7 +103,7 @@ const words = (t) => new Set(t.replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).fil
 const similar = (a, b) => { const y = words(b); return [...words(a)].filter((w) => y.has(w)).length >= 3; };
 const bingUrl = (link) => { try { return L.safeUrl(new URL(link).searchParams.get('url')); } catch { return ''; } };
 
-export const RULE = 2; // 찾는 규칙이 바뀌면 올린다. 이름 없이 옛 규칙으로 찾은 공연은 버린다.
+export const RULE = 3; // 찾는 규칙이 바뀌면 올린다. 이름 없이 옛 규칙으로 찾은 공연은 버린다.
 export async function findConcerts(artists, now, { get, env, sleep }) {
   const google = env.GOOGLE_BASE ?? 'https://news.google.com/rss/search', bing = env.BING_BASE ?? 'https://www.bing.com/news/search';
   const wait = () => sleep(env.DELAY ?? 1000), cutoff = now.getTime() - 45 * 864e5, today = L.kstDate(now);
@@ -159,7 +163,7 @@ export async function findConcerts(artists, now, { get, env, sleep }) {
         for (const q of new Set([clean(title), `${a.search[0]} ${clean(title.split(/[…,]/).at(-1))}`, `${a.search[0]} 내한 공연 서울`]))
           for (const x of usable(await viaBing(q))) if (x.title === title || similar(x.title, title)) g.items.push(x);
       }
-      const votes = new Map();
+      const votes = new Map(), context = [];
       const vote = (x, text) => {
         for (const d of findDates(text, x.at)) {
           if (d.to < today) continue;
@@ -167,10 +171,11 @@ export async function findConcerts(artists, now, { get, env, sleep }) {
           v.total += d.score; v.venue ||= d.venue; votes.set(k, v);
         }
       };
+      for (const x of g.items) context.push(x.title, relevant(x.text, a, key));
       for (const x of g.items) vote(x, `${isUpcoming(x.title, a) && !classical ? `${x.title}. ` : ''}${relevant(x.text, a, key)}`);
       const pages = g.items.filter((x) => x.direct && !/(^|\.)msn\.com$/.test(new URL(x.url).hostname));
       for (const x of [...new Map(pages.map((x) => [x.url, x])).values()].slice(0, 5)) {
-        try { vote(x, relevant(strip(await get(x.url)), a, key)); } catch { /* 읽지 못한 기사는 건너뛴다 */ }
+        try { const body = relevant(strip(await get(x.url)), a, key); context.push(body); vote(x, body); } catch { /* 읽지 못한 기사는 건너뛴다 */ }
         await wait();
       }
       const best = [...votes.values()].sort((p, q) => q.total - p.total)[0];
@@ -178,9 +183,11 @@ export async function findConcerts(artists, now, { get, env, sleep }) {
       const venue = best?.venue || g.items.map((x) => `${x.title} ${x.text}`.match(VENUES)?.[0]).find(Boolean) || '';
       // 이름도 날짜도 모르면 공연이 확실한 표현이 있을 때만 올린다.
       if (!key && !best && (classical ? !SOLO.test(latest.title) : !STRONG.test(latest.title))) continue;
+      const where = best?.venue ? 'home' : region(context.join(' '));
+      if (where === 'away') continue;
       const all = g.items.map((x) => `${x.title} ${x.text}`).join(' ');
       out.push({
-        id: `${a.id}:news:${key || 'unnamed'}`, artist: a.id, source: 'news', rule: RULE, key, title: g.name || latest.title, venue,
+        id: `${a.id}:news:${key || 'unnamed'}`, artist: a.id, source: 'news', rule: RULE, region: where, key, title: g.name || latest.title, venue,
         from: best?.from ?? null, to: best?.to ?? null, days: best?.days ?? null, tickets: [], url: src.url, press: src.press, check: L.needsCheck(all, a),
       });
     }

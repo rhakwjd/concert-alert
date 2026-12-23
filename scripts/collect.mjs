@@ -87,6 +87,7 @@ export function combine(old, fromKopis, fromNews, now) {
   const kopis = L.merge(kopisOld, fromKopis, now);
   const fresh = fromNews.map((n) => {
     const prev = newsOld.find((x) => x.id === n.id);
+    if (prev && prev.region !== 'unknown' && n.region === 'unknown') n = { ...n, region: 'home' };
     // 이번에 날짜를 못 찾았어도 전에 찾은 날짜는 지우지 않는다.
     return prev?.from && !n.from ? { ...n, from: prev.from, to: prev.to, days: prev.days, venue: prev.venue || n.venue, url: prev.url, press: prev.press } : n;
   });
@@ -100,9 +101,11 @@ export function combine(old, fromKopis, fromNews, now) {
 }
 
 const MAX_PUSH = 6;
+/** 국내인지 확인되지 않은 공연은 목록에만 두고, 확인되면 그때 알린다. */
+const sendable = (c) => !c.notified && c.region !== 'unknown';
 export function messages(feed, artists) {
   const name = Object.fromEntries(artists.map((a) => [a.id, a.name]));
-  const out = feed.concerts.filter((x) => !x.notified).map((c) => {
+  const out = feed.concerts.filter(sendable).map((c) => {
     const when = !c.from ? '날짜 미정' : c.from === c.to ? c.from : `${c.from} ${c.days ? '·' : '~'} ${c.to}`;
     return { title: `${name[c.artist]} 공연${c.check ? ' (확인 필요)' : ''}`, body: `${c.title}\n${[when, c.venue].filter(Boolean).join(' · ')}`, tag: c.id };
   });
@@ -154,7 +157,7 @@ export async function run(env, now = new Date(), root = ROOT, push = send) {
       catch (e) { failed.push(`${i + 1}번째 기기: ${[404, 410].includes(e.statusCode) ? '만료됨, 알림을 다시 켜 주세요' : `전송 실패 ${e.statusCode ?? ''}`}`); }
     }
     // 한 대라도 받았으면 보낸 것으로 처리해 중복 알림을 막는다.
-    if (failed.length < list.length) for (const x of feed.concerts) x.notified = true;
+    if (failed.length < list.length) for (const x of feed.concerts) if (sendable(x)) x.notified = true;
     if (failed.length) throw new Error(failed.join(', '));
   });
   Object.assign(feed, { updatedAt: stamp, sources });
