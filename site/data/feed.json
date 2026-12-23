@@ -1,1 +1,16 @@
-{ "updatedAt": null, "sources": {}, "concerts": [], "news": [] }
+{
+ "updatedAt": "2026-12-23T06:59:23.174Z",
+ "sources": {
+  "kopis": {
+   "status": "off"
+  },
+  "naver": {
+   "status": "off"
+  },
+  "push": {
+   "status": "off"
+  }
+ },
+ "concerts": [],
+ "news": []
+}
