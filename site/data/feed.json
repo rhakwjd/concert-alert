@@ -1,8 +1,9 @@
 {
- "updatedAt": "2026-12-25T17:23:40.318Z",
+ "updatedAt": "2026-12-26T16:39:02.888Z",
  "sources": {
   "kopis": {
-   "status": "ok"
+   "status": "error",
+   "message": "fetch failed"
   },
   "news": {
    "status": "ok"
