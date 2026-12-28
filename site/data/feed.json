@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T17:06:08.984Z",
+ "updatedAt": "2026-12-28T21:07:10.493Z",
  "sources": {
   "kopis": {
    "status": "ok"
@@ -46,8 +46,8 @@
    "to": "2027-01-31",
    "days": null,
    "tickets": [],
-   "url": "https://www.apnews.kr/news/articleView.html?idxno=3054137",
-   "press": "AP신문",
+   "url": "https://www.thedailypost.kr/news/articleView.html?idxno=118127",
+   "press": "데일리포스트",
    "check": false,
    "firstSeen": "2026-12-23T07:28:07.673Z",
    "notified": true,
