@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T18:07:42.951Z",
+ "updatedAt": "2027-01-01T16:59:04.180Z",
  "sources": {
   "kopis": {
    "status": "ok"
@@ -53,25 +53,6 @@
    "notified": true,
    "rule": 3,
    "region": "home"
-  },
-  {
-   "id": "sungkyu:news:김성규팬에도낯가렸다",
-   "artist": "sungkyu",
-   "source": "news",
-   "rule": 3,
-   "region": "unknown",
-   "key": "김성규팬에도낯가렸다",
-   "title": "김성규, 팬에도 낯가렸다",
-   "venue": "",
-   "from": null,
-   "to": null,
-   "days": null,
-   "tickets": [],
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBRbXVVRUNycG15YzNPYmhTTlRIWEM2MWtFVzdKdmhoX2cwOVl4M1BoQ1VsMG9pcTZRWks0Q0g1cmx1VkpCQ2FHdmd1aXoxSWRucUVYMklR?oc=5",
-   "press": "TV리포트",
-   "check": true,
-   "firstSeen": "2026-12-31T18:07:42.951Z",
-   "notified": false
   }
  ]
 }
