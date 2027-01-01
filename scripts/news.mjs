@@ -30,9 +30,11 @@ const NAMED = [
   new RegExp(`(?:콘서트|공연|투어|팬미팅|팬콘|리사이틀|concert)\\s*(?:인)?\\s*${Q}`, 'i'),
   new RegExp(`${Q}\\s*(?:\\([^)]{0,60}\\))?\\s*(?:서울 ?|국내 ?|앙코르 ?|앵콜 ?)?(?:콘서트|공연|투어|팬미팅|티켓|추가 좌석|개최|티저|포스터|선언|서울)`, 'i'),
 ];
+/** '김성규, 팬에도 낯가렸다' 같은 말 인용이나 방송 내용은 공연 이름이 아니다. */
+export const isEventName = (n) => Boolean(n) && !/,|[?!…]|[가-힣](?:다|요|죠|까|네)[."'”’]?$/.test(n);
 /** 따옴표로 묶인 공연 이름. 노래 제목과 섞이지 않게 공연을 뜻하는 말 바로 옆에 있을 때만 쓴다. */
 export function eventName(text) {
-  for (const re of NAMED) { const m = text.match(re); if (m) return m[1].trim(); }
+  for (const re of NAMED) { const m = text.match(re); if (m && isEventName(m[1].trim())) return m[1].trim(); }
   return '';
 }
 export const eventKey = (name) => name.split(/[:：]/)[0].normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');

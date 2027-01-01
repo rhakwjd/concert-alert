@@ -20,8 +20,13 @@ function chips() {
     const b = el('button', '', a.name); b.type = 'button'; b.setAttribute('aria-pressed', String(a.id === pick));
     b.onclick = () => { pick = a.id; render(); [...$('chips').children].find((x) => x.textContent === a.name).focus(); };
     return b;
-  }));
+  }), ...waiting().map((n) => { const b = el('button', '', `${n} 추가 중…`); b.type = 'button'; b.disabled = true; return b; }));
 }
+/** 추가를 요청했지만 아직 목록에 반영되지 않은 가수 */
+function waiting() {
+  try { return JSON.parse(localStorage.getItem('pending-artists') ?? '[]').filter((p) => p.type === 'add' && Date.now() - p.at < 3600e3 && !artists.some((a) => a.name === p.name)).map((p) => p.name); } catch { return []; }
+}
+addEventListener('pending-artists', () => { if (artists) chips(); });
 function concerts() {
   const xs = mine(feed.concerts).filter((c) => !c.to || c.to >= today);
   $('concerts').replaceChildren(...(xs.length ? xs.map((c) => {

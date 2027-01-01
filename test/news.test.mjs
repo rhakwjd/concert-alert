@@ -45,3 +45,8 @@ test('국내 여부', () => {
   c = combine(c, [], [{ ...n, region: 'home' }], 't'); assert.equal(messages({ concerts: c }, [{ id: 's', name: 'S' }]).length, 1);
   c = combine(c, [], [n], 't'); assert.equal(c[0].region, 'home');
 });
+test('말 인용은 공연 이름이 아니다', () => {
+  assert.equal(N.eventName("콘서트 '김성규, 팬에도 낯가렸다'"), ''); assert.equal(N.eventName("콘서트 'LV5' 개최"), 'LV5');
+  const old = { id: 'a', artist: 's', source: 'news', key: 'k', from: null, to: null };
+  assert.deepEqual(combine([{ ...old, title: '김성규, 팬에도 낯가렸다' }, { ...old, id: 'b', title: 'LV5' }], [], [], 't').map((c) => c.id), ['b']);
+});

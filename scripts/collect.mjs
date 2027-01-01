@@ -3,7 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import webpush from 'web-push';
 import * as L from './lib.mjs';
-import { findConcerts, eventKey, contradicted, RULE } from './news.mjs';
+import { findConcerts, eventKey, contradicted, isEventName, RULE } from './news.mjs';
 
 const ROOT = new URL('../site/data/', import.meta.url);
 const DAYS_AHEAD = 217; // 약 7개월
@@ -83,7 +83,7 @@ const GENRES_NAME = /대중음악|서양음악|클래식/;
 
 /** KOPIS에 등록된 공연은 KOPIS 정보로 바꾸고, 기사로만 찾은 공연은 그대로 둔다. */
 export function combine(old, fromKopis, fromNews, now) {
-  const kopisOld = old.filter((c) => c.source !== 'news'), newsOld = old.filter((c) => c.source === 'news' && (c.key || c.rule === RULE));
+  const kopisOld = old.filter((c) => c.source !== 'news'), newsOld = old.filter((c) => c.source === 'news' && (c.key ? isEventName(c.title) : c.rule === RULE));
   const kopis = L.merge(kopisOld, fromKopis, now);
   const fresh = fromNews.map((n) => {
     const prev = newsOld.find((x) => x.id === n.id);

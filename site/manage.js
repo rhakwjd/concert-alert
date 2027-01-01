@@ -9,8 +9,11 @@ const same = (a, b) => a.normalize('NFKC').toLowerCase() === b.normalize('NFKC')
 const token = () => localStorage.getItem(TOKEN);
 const HOUR = 3600e3;
 let artists = [], timer;
-let pending = JSON.parse(localStorage.getItem(PENDING) ?? '[]').filter((p) => Date.now() - p.at < HOUR);
-const savePending = () => localStorage.setItem(PENDING, JSON.stringify(pending));
+let pending = [];
+try { pending = JSON.parse(localStorage.getItem(PENDING) ?? '[]').filter((p) => Date.now() - p.at < HOUR); } catch { /* 깨진 기록은 버린다 */ }
+addEventListener('error', (e) => say(`오류가 났어요: ${e.message}`));
+addEventListener('unhandledrejection', (e) => say(`오류가 났어요: ${e.reason?.message ?? e.reason}`));
+const savePending = () => { localStorage.setItem(PENDING, JSON.stringify(pending)); dispatchEvent(new Event('pending-artists')); };
 
 function draw() {
   const rows = [...artists.map((a) => a.name), ...pending.filter((p) => p.type === 'add' && !artists.some((a) => same(a.name, p.name))).map((p) => p.name)];
@@ -36,7 +39,7 @@ function draw() {
   $('keyoff').hidden = !on;
 }
 const api = (path, key, init = {}) => fetch(`https://api.github.com${path}`, {
-  ...init, headers: { accept: 'application/vnd.github+json', authorization: `Bearer ${key}`, ...(init.body ? { 'content-type': 'application/json' } : {}) },
+  ...init, signal: AbortSignal.timeout?.(20000), headers: { accept: 'application/vnd.github+json', authorization: `Bearer ${key}`, ...(init.body ? { 'content-type': 'application/json' } : {}) },
 });
 
 /** 성공하면 true */
@@ -85,17 +88,17 @@ function watch() {
 $('addform').onsubmit = async (e) => {
   e.preventDefault();
   const name = $('aname').value.trim().replaceAll(',', ' ');
-  if (!name) return;
+  if (!name) return say('가수 이름을 적어 주세요.');
   const search = [...new Set([...(name.length > 1 ? [name] : []), ...clean($('aalias').value)])];
   if (!search.length || search.some((x) => x.length < 2)) return say('이름이 한 글자면 다른 공연까지 모두 걸려요. 다른 이름 칸에 두 글자 이상으로 적어 주세요. 예: RAIN');
   const button = e.submitter ?? $('addform').querySelector('button');
-  button.disabled = true;
+  button.disabled = true; button.textContent = '보내는 중…';
   // 이미 있는 가수에 검색어만 더하는 요청은 목록에 변화가 없으므로 대기 표시를 하지 않는다.
   const exists = artists.some((a) => same(a.name, name));
   const ok = await send('add', name, `[가수 추가] ${name}`, `검색어: ${search.join(', ')}\n구분 단어: ${clean($('aconfirm').value).join(', ')}`);
   if (ok && exists) { pending = pending.filter((p) => !same(p.name, name)); savePending(); draw(); }
   if (ok && token()) $('addform').reset();
-  button.disabled = false;
+  button.disabled = false; button.textContent = '추가하기';
 };
 $('keyform').onsubmit = async (e) => {
   e.preventDefault();
@@ -109,5 +112,6 @@ $('keyform').onsubmit = async (e) => {
   } catch { return state('인터넷 연결을 확인하고 다시 시도해 주세요.'); }
   localStorage.setItem(TOKEN, key); $('key').value = ''; $('keybox').open = false; $('manageopen').hidden = true; draw(); say('연결했어요. 이제 바로 추가하고 삭제할 수 있어요.');
 };
-$('keyoff').onclick = () => { localStorage.removeItem(TOKEN); draw(); };
+$('keyoff').onclick = () => { localStorage.removeItem(TOKEN); draw(); say('연결을 끊었어요.'); };
+say(token() ? '연결됨: 누르면 바로 등록돼요.' : '연결 안 됨: 누르면 GitHub 화면이 열려요.');
 refresh().then(watch).catch((e) => { console.error(e); say('가수 목록을 불러오지 못했어요.'); });
