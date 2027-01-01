@@ -8,5 +8,6 @@
   {"id":"youra","name":"유라(youra)","search":["youra","유라"],"exclude":["유라시아"],"confirm":["youra"]},
   {"id":"seongjincho","name":"조성진","search":["조성진","Seong-Jin Cho"],"exclude":[],"confirm":["피아니스트","피아노","쇼팽","리사이틀","필하모닉","오케스트라","협연"]},
   {"id":"aa2f895ae65","name":"엔하이픈","search":["엔하이픈","ENHYPEN"],"exclude":[],"confirm":[]},
-  {"id":"a665a626ed7","name":"SOLE","search":["SOLE"],"exclude":[],"confirm":[]}
+  {"id":"a665a626ed7","name":"SOLE","search":["SOLE"],"exclude":[],"confirm":[]},
+  {"id":"a4dd926a064","name":"쏠","search":["SOLE"],"exclude":[],"confirm":[]}
 ]
