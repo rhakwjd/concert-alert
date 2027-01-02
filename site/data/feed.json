@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T18:30:04.102Z",
+ "updatedAt": "2027-01-02T17:05:16.433Z",
  "sources": {
   "kopis": {
    "status": "ok"
@@ -46,8 +46,8 @@
    "to": "2027-01-31",
    "days": null,
    "tickets": [],
-   "url": "https://www.thedailypost.kr/news/articleView.html?idxno=118127",
-   "press": "데일리포스트",
+   "url": "https://www.newspim.com/news/view/20261204000153",
+   "press": "뉴스핌",
    "check": false,
    "firstSeen": "2026-12-23T07:28:07.673Z",
    "notified": true,
